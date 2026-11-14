@@ -112,7 +112,7 @@ async function api(path, options = {}) {
   headers.set("Accept", "application/json");
   if (token) headers.set("Authorization", "Bearer " + token);
   const response = await fetch(API_BASE.replace(/\/$/, "") + path, {
-    ...options, headers
+    ...options, headers, cache: "no-store"
   });
   const data = await response.json().catch(() => ({error:"Worker returned an invalid response."}));
   if (!response.ok) throw new Error(data.error || data.detail || `Request failed (${response.status})`);
@@ -144,32 +144,59 @@ async function loadDomains() {
 }
 
 function extractOtp(text) {
-  const s = String(text || "").replace(/\s+/g, " ");
-  const patterns = [
-    /(?:otp|one[- ]time (?:password|code)|verification code|verify(?:ication)? code|security code|login code|passcode|confirmation code)[^\dA-Z]{0,35}([A-Z0-9]{4,9})/i,
-    /([A-Z0-9]{4,9})[^\w]{0,25}(?:is your|is the)?\s*(?:otp|verification code|security code|login code)/i
+  const s = String(text || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!s) return null;
+
+  // Strong contextual matches first: numeric OTPs are the safest default.
+  const numericPatterns = [
+    /\b(?:one[- ]time\s+(?:password|code)|verification\s+code|verify(?:ication)?\s+code|security\s+code|login\s+code|sign[- ]in\s+code|authentication\s+code|confirmation\s+code|access\s+code|passcode|otp)\b.{0,45}?\b(\d{4,8})\b/i,
+    /\b(?:your|the)\s+code\b\s*(?:is|:|=|-)?\s*(\d{4,8})\b/i,
+    /\b(\d{4,8})\b.{0,30}\b(?:is\s+your\s+)?(?:one[- ]time\s+(?:password|code)|verification\s+code|security\s+code|login\s+code|passcode|otp)\b/i
   ];
-  for (const re of patterns) {
-    const m = s.match(re);
-    if (m) return m[1];
+
+  for (const re of numericPatterns) {
+    const match = s.match(re);
+    if (match) return match[1];
   }
-  if (/otp|verification|verify|security code|login code|passcode/i.test(s)) {
-    const m = s.match(/\b\d{4,9}\b/);
-    if (m) return m[0];
+
+  // Allow alphanumeric codes only when an explicit OTP/code label is nearby,
+  // and require at least one digit to avoid words such as "CODE" or "YOUR".
+  const alphaNumericPatterns = [
+    /\b(?:otp|verification\s+code|security\s+code|login\s+code|sign[- ]in\s+code|authentication\s+code|passcode)\b.{0,35}?\b((?=[A-Z0-9]*\d)[A-Z0-9]{4,10})\b/i,
+    /\b((?=[A-Z0-9]*\d)[A-Z0-9]{4,10})\b.{0,25}\b(?:is\s+your\s+)?(?:otp|verification\s+code|security\s+code|login\s+code|passcode)\b/i
+  ];
+
+  for (const re of alphaNumericPatterns) {
+    const match = s.match(re);
+    if (match) return match[1];
   }
+
   return null;
 }
-
 function htmlToText(value) {
-  const doc = new DOMParser().parseFromString(value || "", "text/html");
-  doc.querySelectorAll("script,style,iframe,object").forEach(n => n.remove());
-  return doc.body.textContent || "";
+  const html = Array.isArray(value) ? value.join("\n") : String(value || "");
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script,style,iframe,object,noscript").forEach(n => n.remove());
+  return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
 }
-
 function createEmailElement(message) {
   const html = Array.isArray(message.html) ? message.html.join("\n") : (message.html || "");
-  const textBody = message.text || htmlToText(html);
-  const code = message.detectedOtp || extractOtp([message.subject || "", textBody].join("\n"));
+  const htmlText = htmlToText(html);
+  const textBody = (typeof message.text === "string" && message.text.trim())
+    ? message.text
+    : htmlText;
+  const searchableText = [
+    message.subject || "",
+    message.intro || "",
+    textBody,
+    htmlText
+  ].join("\n");
+  const code = extractOtp(searchableText);
   const article = document.createElement("article");
   article.className = "mail";
 
@@ -255,7 +282,7 @@ async function startInbox() {
     $("state").textContent = result.mode === "created" ? "New inbox connected" : "Existing inbox connected";
     $("status").textContent = result.mode === "created" ? "Mailbox created and connected." : "Existing mailbox signed in.";
     await refreshInbox();
-    timer = setInterval(refreshInbox, 5000);
+    timer = setInterval(refreshInbox, 2000);
   } catch (error) {
     token = null;
     connectedAddress = null;
@@ -269,29 +296,43 @@ async function startInbox() {
 async function refreshInbox() {
   if (!token || busy) return;
   busy = true;
+
   try {
     const data = await api("/messages");
     const messages = data["hydra:member"] || data.messages || [];
-    const fresh = messages.filter(m => m.id && !renderedMessageIds.has(String(m.id))).reverse();
+
+    // The list endpoint returns summaries. Fetch all new message details in
+    // parallel instead of waiting for each request one after another.
+    const fresh = messages
+      .filter(m => m && m.id && !renderedMessageIds.has(String(m.id)))
+      .reverse();
+
+    const detailed = await Promise.allSettled(
+      fresh.map(item => api("/messages/" + encodeURIComponent(item.id)))
+    );
+
     const fragment = document.createDocumentFragment();
     let added = 0;
     let newestOtp = null;
     let newestSource = "";
 
-    for (const item of fresh) {
-      let message;
-      try {
-        message = await api("/messages/" + encodeURIComponent(item.id));
-      } catch (_) {
-        continue;
-      }
-      const result = createEmailElement(message);
-      fragment.append(result.article);
-      renderedMessageIds.add(String(item.id));
+    for (let i = 0; i < detailed.length; i++) {
+      const result = detailed[i];
+      if (result.status !== "fulfilled") continue;
+
+      const message = result.value;
+      const id = String(message.id || fresh[i].id);
+      const rendered = createEmailElement(message);
+      fragment.append(rendered.article);
+
+      renderedMessageIds.add(id);
       added++;
-      if (result.code) {
-        newestOtp = result.code;
-        newestSource = (message.subject || "No subject") + " — " + (message.from?.address || "unknown sender");
+
+      // Messages are processed oldest-to-newest, so the last valid code wins.
+      if (rendered.code) {
+        newestOtp = rendered.code;
+        newestSource = (message.subject || "No subject") +
+          " — " + (message.from?.address || "unknown sender");
       }
     }
 
@@ -302,6 +343,7 @@ async function refreshInbox() {
 
     const total = renderedMessageIds.size;
     $("count").textContent = `${total} message${total === 1 ? "" : "s"}`;
+
     if (!total) {
       $("emails").textContent = "Inbox is empty. Waiting for incoming email…";
       $("otp").textContent = "— — —";
@@ -312,12 +354,15 @@ async function refreshInbox() {
       $("otpFrom").textContent = "Found in: " + newestSource;
       $("otpNote").textContent = "Detected in a newly received email.";
       $("copyOtp").disabled = false;
-    } else if ($("otp").textContent === "— — —") {
+    } else if (!currentOtp) {
       $("otp").textContent = "Not found";
-      $("otpFrom").textContent = "No recognizable OTP in current messages.";
+      $("otpFrom").textContent = "No recognizable OTP in the received messages.";
     }
+
     $("lastCheck").textContent = "Checked " + new Date().toLocaleTimeString();
-    if (added) $("status").textContent = `${added} new email(s) received in ${connectedAddress}.`;
+    if (added) {
+      $("status").textContent = `${added} new email(s) received in ${connectedAddress}.`;
+    }
   } catch (error) {
     $("status").textContent = "Inbox refresh error: " + error.message;
     if (/401|unauthorized|token/i.test(error.message)) {
