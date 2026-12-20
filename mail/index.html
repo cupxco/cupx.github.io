@@ -3,52 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1020">
+<meta name="theme-color" content="#fbf9f4">
 <title>CupMail — Temporary OTP Inbox</title>
 <style>
-:root{color-scheme:dark;--bg:#0a1020;--panel:#121c31;--line:#2a3855;--muted:#9eacc5;--blue:#315fa8;--green:#75e0b5;--red:#ff8585}
+:root{color-scheme:light;--paper:#fbf9f4;--ink:#010101;--green:#42d045;--blue:#76d0fa;--peach:#fbc494;--yellow:#fdfa4a;--muted:#66665f;--line:#deded5;--panel:#fffefa}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#142342 0,#0a1020 55%);color:#edf3ff;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
-main{max-width:1000px;margin:36px auto;padding:0 18px 40px}
+body{margin:0;background:radial-gradient(circle at 88% 4%,rgba(118,208,250,.22),transparent 24rem),radial-gradient(circle at 3% 38%,rgba(251,196,148,.18),transparent 25rem),var(--paper);color:var(--ink);font:15px/1.55 'DM Sans',Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+main{max-width:1040px;margin:0 auto;padding:34px 22px 48px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(25px,4vw,34px);letter-spacing:-.7px}
-.subtitle,.muted{color:var(--muted)}
-.subtitle{margin-top:4px}
-.small{font-size:12px}
-.pill{border:1px solid var(--line);border-radius:30px;padding:5px 11px;color:var(--muted);font-size:12px}
-.panel{background:linear-gradient(145deg,rgba(18,28,49,.97),rgba(14,23,41,.97));border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:18px;box-shadow:0 14px 40px #0002}
-.row{display:flex;gap:11px;align-items:end;flex-wrap:wrap}
-.field{flex:1;min-width:190px}
-label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
-input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:12px 13px}
-input,select{width:100%;background:#0b1428;outline:none}
-input:focus,select:focus{border-color:#6595e8;box-shadow:0 0 0 3px #315fa833}
-button{background:var(--blue);border-color:#456eae;cursor:pointer;font-weight:650;transition:.15s}
-button:hover{filter:brightness(1.13)}
-button:disabled{opacity:.5;cursor:wait}
-button.secondary{background:#182640;border-color:#354765}
-.status{min-height:24px;margin-top:13px;color:var(--muted);overflow-wrap:anywhere}
-.address{font-weight:750;font-size:17px;overflow-wrap:anywhere;margin-top:12px}
-.otpbox{background:linear-gradient(135deg,#102b2b,#102322);border:1px solid #2d6258;border-radius:14px;padding:20px;margin-top:16px}
-.otp{font-size:clamp(36px,8vw,58px);font-weight:850;letter-spacing:5px;color:var(--green);overflow-wrap:anywhere;line-height:1.2;margin:8px 0}
-.mail{border-top:1px solid var(--line);padding:16px 0}
-.mailhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.subject{font-weight:750;overflow-wrap:anywhere}
-.body{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1428;color:#cbd5e1;padding:14px;border-radius:9px;max-height:440px;overflow:auto;font:13px/1.6 system-ui;margin-top:10px}
-.mail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.mail-actions button{font-size:12px;padding:7px 10px}
-a{color:#9ec1ff}
-.footer{margin:18px 3px;color:var(--muted);font-size:12px}
-.hidden{display:none!important}
-@media(max-width:600px){main{margin:22px auto;padding:0 12px 30px}.panel{padding:15px}.field{min-width:100%}.row>button{width:100%}}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;display:grid;place-items:center;background:var(--yellow);border:1.5px solid var(--ink);border-radius:15px;box-shadow:3px 3px 0 var(--ink);flex:none}.brand-mark svg{width:29px;height:29px}.brand-name{margin:0;font-size:clamp(27px,4vw,36px);line-height:1;letter-spacing:-1.5px;font-weight:850}.subtitle,.muted{color:var(--muted)}.subtitle{margin-top:7px}.small{font-size:12px}.pill{border:1.5px solid var(--ink);border-radius:30px;padding:5px 11px;color:var(--ink);background:var(--panel);font-size:12px;font-weight:650}
+.panel{background:var(--panel);border:1.5px solid var(--ink);border-radius:20px;padding:22px;margin-top:19px;box-shadow:5px 5px 0 rgba(1,1,1,.08)}
+.row{display:flex;gap:11px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:190px}label{display:block;color:var(--muted);font-size:13px;font-weight:650;margin-bottom:6px}
+input,select,button{font:inherit;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px}input,select{width:100%;background:#fff;outline:none}input:focus,select:focus{border-color:#168d27;box-shadow:0 0 0 3px rgba(66,208,69,.2)}
+button{background:var(--green);border-color:var(--ink);cursor:pointer;font-weight:750;transition:transform .15s,box-shadow .15s}button:hover{transform:translateY(-1px);box-shadow:2px 3px 0 var(--ink)}button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}button.secondary{background:var(--blue)}
+.status{min-height:24px;margin-top:13px;color:var(--muted);overflow-wrap:anywhere}.address{font-weight:800;font-size:17px;overflow-wrap:anywhere;margin-top:12px}.address-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.otpbox{background:linear-gradient(125deg,rgba(253,250,74,.55),rgba(118,208,250,.35));border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}.otp{font-size:clamp(36px,8vw,58px);font-weight:900;letter-spacing:5px;color:var(--ink);overflow-wrap:anywhere;line-height:1.2;margin:8px 0}.otpbox .muted{color:#44443d}
+.mail{border-top:1px solid var(--line);padding:17px 0}.mailhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.subject{font-weight:800;overflow-wrap:anywhere}.body{overflow-wrap:anywhere;background:#f3f2eb;color:#25251f;padding:14px;border:1px solid #e3e1d8;border-radius:12px;overflow:visible;font:13px/1.6 system-ui;margin-top:10px;white-space:normal}.body.collapsed{max-height:5.1em;overflow:hidden;position:relative}.body a{color:#1264a0;text-decoration:underline;overflow-wrap:anywhere}.expand-mail{margin-top:8px;font-size:12px;padding:7px 11px;background:var(--yellow)}
+.mail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mail-actions button{font-size:12px;padding:7px 10px}a{color:#1264a0}.footer{margin:20px 3px;color:var(--muted);font-size:12px}.notice{margin-top:12px;padding:11px 13px;border:1.5px solid var(--ink);background:#fff4df;color:#51402c;border-radius:12px;font-size:12px}
+@media(max-width:600px){main{padding:23px 13px 34px}.panel{padding:16px}.field{min-width:100%}.row>button{width:100%}.brand-mark{width:43px;height:43px}}
 </style>
 </head>
 <body>
 <main>
   <header class="top">
-    <div>
-      <h1>CupMail</h1>
-      <div class="subtitle">A simple temporary inbox for verification emails and testing.</div>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="20" rx="4" fill="#fffefa" stroke="#010101" stroke-width="1.8"/><path d="m4.5 9 11.5 9L27.5 9" stroke="#010101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 23 12 16.5" stroke="#42d045" stroke-width="2.5" stroke-linecap="round"/><path d="m27.5 23-7.5-6.5" stroke="#76d0fa" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <div><h1 class="brand-name">CupMail</h1><div class="subtitle">A temporary inbox. Less waiting, more getting on with it.</div></div>
     </div>
     <span class="pill" id="state">Loading domains…</span>
   </header>
@@ -63,11 +43,16 @@ a{color:#9ec1ff}
         <label for="domain">Available domain</label>
         <select id="domain"><option value="">Loading…</option></select>
       </div>
-      <button id="start" disabled>Start inbox</button>
+      <button id="random" class="secondary" type="button">Random</button>
+      <button id="start" disabled type="button">Start inbox</button>
     </div>
     <div class="status" id="status" role="status">Loading available domains…</div>
     <div class="address" id="address"></div>
-    <div class="small muted" style="margin-top:8px">Anyone who enters the same address can access the same shared inbox. Do not use it for private or sensitive messages.</div>
+    <div class="address-actions" id="addressActions" hidden>
+      <button class="secondary" id="copyAddress" type="button">Copy address</button>
+      <button class="secondary" id="openProvider" type="button">Open provider inbox</button>
+    </div>
+    <div class="notice">Public inbox: anyone who knows the address can read its messages. Do not use it for personal, financial, or sensitive accounts. Messages are automatically deleted by the provider after 48 hours.</div>
   </section>
 
   <section class="panel">
@@ -80,7 +65,7 @@ a{color:#9ec1ff}
       <div class="otp" id="otp">— — —</div>
       <div class="top">
         <div class="small muted" id="otpNote">Start an inbox to listen for messages.</div>
-        <button class="secondary" id="copyOtp" disabled>Copy OTP</button>
+        <button class="secondary" id="copyOtp" disabled type="button">Copy OTP</button>
       </div>
     </div>
   </section>
@@ -90,129 +75,250 @@ a{color:#9ec1ff}
     <div id="emails" class="muted" style="margin-top:12px">Start an inbox to see incoming messages.</div>
   </section>
 
-  <div class="footer">Powered by <a href="https://mail.tm/" target="_blank" rel="noopener">Mail.tm</a>. Public shared inboxes are visible to anyone using the same email address.</div>
+  <div class="footer">Email service by <a href="https://dummyinbox.com/" target="_blank" rel="noopener">DummyInbox</a>. CupMail is an independent interface and is not affiliated with the provider.</div>
 </main>
 
 <script>
-const API_BASE = "https://tm.hqfm.workers.dev";
+"use strict";
+
+const API_BASE = "https://dummyinbox.com/api/v1";
+const REFRESH_INTERVAL = 10000;
+const MESSAGE_LIMIT = 10;
 
 const $ = id => document.getElementById(id);
-let token = null;                 // Kept in this tab's memory only.
-let connectedAddress = null;
+let connectedAddress = "";
+let providerWebUrl = "";
 let timer = null;
 let busy = false;
 let renderedMessageIds = new Set();
 let currentOtp = "";
+let lastSeenNewest = null;
 
 async function api(path, options = {}) {
-  if (API_BASE.includes("YOUR-WORKER-NAME")) {
-    throw new Error("Set your Cloudflare Worker URL in index.html first.");
-  }
-  const headers = new Headers(options.headers || {});
-  headers.set("Accept", "application/json");
-  if (token) headers.set("Authorization", "Bearer " + token);
-  const response = await fetch(API_BASE.replace(/\/$/, "") + path, {
-    ...options, headers, cache: "no-store"
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers: {
+      "Accept": "application/json",
+      ...(options.headers || {})
+    },
+    cache: "no-store"
   });
-  const data = await response.json().catch(() => ({error:"Worker returned an invalid response."}));
-  if (!response.ok) throw new Error(data.error || data.detail || `Request failed (${response.status})`);
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = data.error || `Request failed (${response.status})`;
+    const retry = response.headers.get("Retry-After");
+    throw new Error(retry ? `${message}. Try again in ${retry} seconds.` : message);
+  }
   return data;
+}
+
+function safeAddressPath(address) {
+  // The provider documents the full email address directly in the path.
+  return encodeURIComponent(address).replace(/%40/gi, "@");
 }
 
 async function loadDomains() {
   $("start").disabled = true;
+  $("random").disabled = true;
   try {
     const data = await api("/domains");
-    const domains = (data["hydra:member"] || data.domains || [])
-      .filter(d => d && d.domain && d.isActive !== false && d.isPrivate !== true);
+    const domains = Array.isArray(data.domains) ? data.domains : [];
     $("domain").replaceChildren();
+
     if (!domains.length) {
-      $("domain").add(new Option("No active public domains", ""));
-      $("status").textContent = "The provider returned no active public domains.";
+      $("domain").add(new Option("No available domains", ""));
+      $("status").textContent = "The provider did not return any available domains.";
       $("state").textContent = "No domains";
       return;
     }
-    for (const d of domains) $("domain").add(new Option(d.domain, d.domain));
-    $("status").textContent = `Loaded ${domains.length} available domain(s).`;
-    $("state").textContent = `${domains.length} domain(s) available`;
+
+    for (const domain of domains) {
+      if (typeof domain === "string" && domain.trim()) {
+        $("domain").add(new Option(domain, domain));
+      }
+    }
+
+    if (!$("domain").options.length) throw new Error("The provider returned an invalid domain list.");
+    $("status").textContent = `Loaded ${$("domain").options.length} available domain(s).`;
+    $("state").textContent = `${$("domain").options.length} domain(s) available`;
     $("start").disabled = false;
+    $("random").disabled = false;
   } catch (error) {
     $("domain").replaceChildren(new Option("Could not load domains", ""));
     $("status").textContent = "Domain loading failed: " + error.message;
-    $("state").textContent = "Backend error";
+    $("state").textContent = "Service unavailable";
   }
 }
 
-function extractOtp(text) {
-  const s = String(text || "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/\s+/g, " ")
+function randomUsername() {
+  const words = ["amber","bright","calm","coral","dawn","delta","frost","green","maple","mint","nova","ocean","olive","pixel","quiet","river","silver","solar","swift","willow"];
+  const word = words[Math.floor(Math.random() * words.length)];
+  const digits = Math.floor(1000 + Math.random() * 9000);
+  return `${word}-${digits}`;
+}
+
+function normalizeText(value) {
+  return String(value || "")
+    .replace(/\r/g, "")
+    .replace(/\u00a0/g, " ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
 
-  if (!s) return null;
+function htmlToText(value) {
+  if (!value) return "";
+  const doc = new DOMParser().parseFromString(String(value), "text/html");
+  doc.querySelectorAll("script,style,iframe,object,noscript,svg,form,button,input").forEach(node => node.remove());
+  doc.querySelectorAll("br").forEach(node => node.replaceWith("\n"));
+  doc.querySelectorAll("p,div,li,tr,h1,h2,h3,h4,section,article").forEach(node => {
+    node.append(document.createTextNode("\n"));
+  });
+  return normalizeText(doc.body.textContent || "");
+}
 
-  // Strong contextual matches first: numeric OTPs are the safest default.
-  const numericPatterns = [
-    /\b(?:one[- ]time\s+(?:password|code)|verification\s+code|verify(?:ication)?\s+code|security\s+code|login\s+code|sign[- ]in\s+code|authentication\s+code|confirmation\s+code|access\s+code|passcode|otp)\b.{0,45}?\b(\d{4,8})\b/i,
-    /\b(?:your|the)\s+code\b\s*(?:is|:|=|-)?\s*(\d{4,8})\b/i,
-    /\b(\d{4,8})\b.{0,30}\b(?:is\s+your\s+)?(?:one[- ]time\s+(?:password|code)|verification\s+code|security\s+code|login\s+code|passcode|otp)\b/i
+function messageBody(message) {
+  const plain = typeof message.text === "string" ? message.text.trim() : "";
+  return plain || htmlToText(message.html) || message.snippet || "(No readable message body)";
+}
+
+/*
+ * OTP extraction deliberately requires a plausible code (4–8 digits, or a
+ * labelled alphanumeric code). Two/three digit numbers such as "15 minutes"
+ * are never OTPs. Phone numbers and URL contents are removed before matching.
+ */
+function extractOtp(value) {
+  let text = normalizeText(value);
+  if (!text) return null;
+
+  // Remove common numeric noise before looking for codes.
+  text = text
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/\bwww\.\S+/gi, " ")
+    .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, " ")
+    .replace(/\+?\d[\d\s().-]{8,}\d/g, " ")
+    .replace(/\b(?:expires?|expire|valid)\s+(?:in|for)\s+\d+\s+(?:seconds?|minutes?|hours?|days?)\b/gi, " ")
+    .replace(/\b\d+\s+(?:seconds?|minutes?|hours?|days?)\b/gi, " ");
+
+  const label = String.raw`(?:one[-\s]?time(?:\s+(?:password|passcode|code))?|verification\s+code|verify(?:ication)?\s+code|security\s+code|login\s+code|sign[-\s]?in\s+code|authentication\s+code|confirmation\s+code|access\s+code|passcode|otp|code)`;
+  const digit = String.raw`(?<![\w])([0-9]{4,8})(?![\w])`;
+  const alphaNum = String.raw`(?<![\w])([A-Z0-9]{4,10})(?![\w])`;
+  const separators = String.raw`(?:\s*(?:is|:|=|-)\s*|\s+)`;
+
+  // Prefer explicit label-to-code relationships over arbitrary numbers.
+  const patterns = [
+    new RegExp(String.raw`\b${label}\b${separators}(?:your\s+)?${digit}`, "i"),
+    new RegExp(String.raw`\b(?:your|the)\s+${label}\b${separators}${digit}`, "i"),
+    new RegExp(String.raw`${digit}\s+(?:is\s+)?(?:your\s+)?${label}\b`, "i")
   ];
-
-  for (const re of numericPatterns) {
-    const match = s.match(re);
+  for (const re of patterns) {
+    const match = text.match(re);
     if (match) return match[1];
   }
 
-  // Allow alphanumeric codes only when an explicit OTP/code label is nearby,
-  // and require at least one digit to avoid words such as "CODE" or "YOUR".
-  const alphaNumericPatterns = [
-    /\b(?:otp|verification\s+code|security\s+code|login\s+code|sign[- ]in\s+code|authentication\s+code|passcode)\b.{0,35}?\b((?=[A-Z0-9]*\d)[A-Z0-9]{4,10})\b/i,
-    /\b((?=[A-Z0-9]*\d)[A-Z0-9]{4,10})\b.{0,25}\b(?:is\s+your\s+)?(?:otp|verification\s+code|security\s+code|login\s+code|passcode)\b/i
-  ];
-
-  for (const re of alphaNumericPatterns) {
-    const match = s.match(re);
-    if (match) return match[1];
+  // Some templates put the code on the next line after a label.
+  const labelMatch = new RegExp(String.raw`\b${label}\b`, "i").exec(text);
+  if (labelMatch) {
+    const nearby = text.slice(labelMatch.index + labelMatch[0].length, labelMatch.index + labelMatch[0].length + 140);
+    const numeric = nearby.match(new RegExp(digit));
+    if (numeric) return numeric[1];
+    const alpha = nearby.match(new RegExp(alphaNum, "i"));
+    if (alpha && /[A-Z]/i.test(alpha[1]) && /\d/.test(alpha[1])) return alpha[1];
   }
 
+  // Alphanumeric codes are accepted only when immediately tied to verification wording.
+  const alphaPatterns = [
+    new RegExp(String.raw`\b${label}\b[\s:=-]{0,24}${alphaNum}`, "i"),
+    new RegExp(String.raw`${alphaNum}[\s:=-]{0,24}\b(?:is\s+)?(?:your\s+)?${label}\b`, "i")
+  ];
+  for (const re of alphaPatterns) {
+    const match = text.match(re);
+    if (match && /[A-Z]/i.test(match[1]) && /\d/.test(match[1])) return match[1];
+  }
   return null;
 }
-function htmlToText(value) {
-  const html = Array.isArray(value) ? value.join("\n") : String(value || "");
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll("script,style,iframe,object,noscript").forEach(n => n.remove());
-  return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+
+function safeEmailContent(message) {
+  const container = document.createElement("div");
+  if (message.html) {
+    const parsed = new DOMParser().parseFromString(String(message.html), "text/html");
+    parsed.querySelectorAll("script,style,iframe,object,embed,form,input,button,textarea,select,video,audio,svg").forEach(n => n.remove());
+
+    const allowed = new Set(["A","P","BR","DIV","SPAN","B","STRONG","I","EM","U","S","UL","OL","LI","TABLE","THEAD","TBODY","TR","TD","TH","BLOCKQUOTE","PRE","CODE","H1","H2","H3","H4","HR"]);
+    function cleanNode(node) {
+      if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.nodeValue || "");
+      if (node.nodeType !== Node.ELEMENT_NODE) return document.createDocumentFragment();
+      const tag = node.tagName;
+      if (!allowed.has(tag)) {
+        const fragment = document.createDocumentFragment();
+        [...node.childNodes].forEach(child => fragment.append(cleanNode(child)));
+        return fragment;
+      }
+      const el = document.createElement(tag.toLowerCase());
+      if (tag === "A") {
+        const raw = node.getAttribute("href") || "";
+        try {
+          const url = new URL(raw, location.href);
+          if (["http:", "https:"].includes(url.protocol)) {
+            el.href = url.href;
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
+          }
+        } catch {}
+      }
+      [...node.childNodes].forEach(child => el.append(cleanNode(child)));
+      return el;
+    }
+    [...parsed.body.childNodes].forEach(node => container.append(cleanNode(node)));
+  } else {
+    const text = String(message.text || message.snippet || "");
+    const urlPattern = /(https?:\/\/[^\s<>"']+)/gi;
+    let last = 0, match;
+    while ((match = urlPattern.exec(text))) {
+      container.append(document.createTextNode(text.slice(last, match.index)));
+      const cleanUrl = match[0].replace(/[),.;!?]+$/, "");
+      try {
+        const url = new URL(cleanUrl);
+        if (["http:", "https:"].includes(url.protocol)) {
+          const a = document.createElement("a");
+          a.href = url.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = cleanUrl; container.append(a);
+        } else container.append(document.createTextNode(match[0]));
+      } catch { container.append(document.createTextNode(match[0])); }
+      last = match.index + match[0].length;
+    }
+    container.append(document.createTextNode(text.slice(last)));
+    container.style.whiteSpace = "pre-wrap";
+  }
+  return container;
 }
+
 function createEmailElement(message) {
-  const html = Array.isArray(message.html) ? message.html.join("\n") : (message.html || "");
-  const htmlText = htmlToText(html);
-  const textBody = (typeof message.text === "string" && message.text.trim())
-    ? message.text
-    : htmlText;
-  const searchableText = [
-    message.subject || "",
-    message.intro || "",
-    textBody,
-    htmlText
-  ].join("\n");
-  const code = extractOtp(searchableText);
+  const bodyText = messageBody(message);
+  const htmlText = message.html ? htmlToText(message.html) : "";
+  const searchable = [message.subject || "", message.text || "", htmlText, message.snippet || ""].join("\n");
+  const code = extractOtp(searchable);
+
   const article = document.createElement("article");
   article.className = "mail";
 
   const head = document.createElement("div");
   head.className = "mailhead";
+
   const left = document.createElement("div");
   const subject = document.createElement("div");
   subject.className = "subject";
   subject.textContent = message.subject || "(No subject)";
+
   const from = document.createElement("div");
   from.className = "small muted";
-  from.textContent = "From: " + (message.from?.name ? message.from.name + " " : "") + (message.from?.address || "unknown");
+  from.textContent = `From: ${message.fromName ? message.fromName + " " : ""}${message.from || "unknown sender"}`;
   left.append(subject, from);
+
   const date = document.createElement("span");
   date.className = "small muted";
-  date.textContent = message.createdAt ? new Date(message.createdAt).toLocaleString() : "";
+  date.textContent = message.receivedAt ? new Date(message.receivedAt).toLocaleString() : "";
   head.append(left, date);
   article.append(head);
 
@@ -224,30 +330,69 @@ function createEmailElement(message) {
     badge.textContent = "Detected OTP: " + code;
     article.append(badge);
   }
-  const body = document.createElement("pre");
-  body.className = "body";
-  body.textContent = textBody || "(No readable text body)";
+
+  const body = document.createElement("div");
+  body.className = "body collapsed";
+  body.append(safeEmailContent(message));
   article.append(body);
 
+  const expand = document.createElement("button");
+  expand.className = "secondary expand-mail";
+  expand.type = "button";
+  expand.textContent = "Show more";
+  expand.hidden = true;
+  expand.setAttribute("aria-expanded", "false");
+  expand.addEventListener("click", () => {
+    const isExpanded = !body.classList.contains("collapsed");
+    body.classList.toggle("collapsed", isExpanded);
+    expand.textContent = isExpanded ? "Show more" : "Show less";
+    expand.setAttribute("aria-expanded", String(!isExpanded));
+  });
+  article.append(expand);
+  requestAnimationFrame(() => {
+    expand.hidden = body.scrollHeight <= body.clientHeight + 2;
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "mail-actions";
   if (code) {
     const copy = document.createElement("button");
     copy.className = "secondary";
+    copy.type = "button";
     copy.textContent = "Copy code";
-    copy.onclick = async () => {
-      await navigator.clipboard.writeText(code);
-      copy.textContent = "Copied";
-      setTimeout(() => copy.textContent = "Copy code", 1400);
-    };
-    article.append(copy);
+    copy.addEventListener("click", async () => copyText(code, copy, "Copied"));
+    actions.append(copy);
   }
-  return {article, code, message};
+  if (actions.childElementCount) article.append(actions);
+  return {article, code};
+}
+
+function extractLinks(text) {
+  const matches = String(text || "").match(/https?:\/\/[^\s<>"']+/gi) || [];
+  return [...new Set(matches.map(link => link.replace(/[),.;!?]+$/, "")))].slice(0, 5)
+    .filter(link => {
+      try { const u = new URL(link); return u.protocol === "https:" || u.protocol === "http:"; }
+      catch { return false; }
+    });
+}
+
+async function copyText(value, button, label) {
+  try {
+    await navigator.clipboard.writeText(value);
+    const original = button.textContent;
+    button.textContent = label;
+    setTimeout(() => button.textContent = original, 1300);
+  } catch {
+    $("status").textContent = "Clipboard access was blocked by the browser. Select and copy the text manually.";
+  }
 }
 
 async function startInbox() {
-  const username = $("username").value.trim();
+  const username = $("username").value.trim().toLowerCase();
   const domain = $("domain").value;
-  if (!/^[a-zA-Z0-9._-]{1,64}$/.test(username)) {
-    $("status").textContent = "Use 1–64 letters, numbers, dots, underscores or hyphens.";
+
+  if (!/^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?$/.test(username) || username.includes("..")) {
+    $("status").textContent = "Use 1–64 lowercase letters, numbers, dots, underscores or hyphens. Start and end with a letter or number.";
     return;
   }
   if (!domain) {
@@ -255,99 +400,118 @@ async function startInbox() {
     return;
   }
 
+  const address = `${username}@${domain}`;
+  await connectInbox(address);
+}
+
+async function connectInbox(address) {
   $("start").disabled = true;
-  $("status").textContent = "Creating account or signing in…";
+  $("random").disabled = true;
+  $("status").textContent = "Connecting to inbox…";
+
   try {
     if (timer) clearInterval(timer);
-    token = null;
-    const result = await api("/start", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({username, domain})
-    });
-    if (!result.token || !result.address) throw new Error("Worker did not return an authentication token and address.");
-
-    token = result.token;
-    connectedAddress = result.address;
+    timer = null;
+    busy = false;
+    connectedAddress = address;
+    providerWebUrl = `https://dummyinbox.com/email/${encodeURIComponent(address)}`;
     renderedMessageIds = new Set();
     currentOtp = "";
+    lastSeenNewest = null;
+
     $("otp").textContent = "— — —";
-    $("otpFrom").textContent = "Listening to " + connectedAddress;
+    $("otpFrom").textContent = "Listening to " + address;
     $("otpNote").textContent = "Waiting for a verification code.";
     $("copyOtp").disabled = true;
     $("lastCheck").textContent = "Not checked";
     $("count").textContent = "0 messages";
     $("emails").textContent = "Loading inbox…";
-    $("address").textContent = connectedAddress;
-    $("state").textContent = result.mode === "created" ? "New inbox connected" : "Existing inbox connected";
-    $("status").textContent = result.mode === "created" ? "Mailbox created and connected." : "Existing mailbox signed in.";
+    $("address").textContent = address;
+    $("addressActions").hidden = false;
+    $("state").textContent = "Inbox connected";
+    $("status").textContent = "Inbox opened. Waiting for incoming email…";
+
     await refreshInbox();
-    timer = setInterval(refreshInbox, 2000);
+    timer = setInterval(refreshInbox, REFRESH_INTERVAL);
   } catch (error) {
-    token = null;
-    connectedAddress = null;
-    $("state").textContent = "Not connected";
-    $("status").textContent = "Could not start inbox: " + error.message;
+    $("state").textContent = "Connection error";
+    $("status").textContent = "Could not open inbox: " + error.message;
   } finally {
     $("start").disabled = false;
+    $("random").disabled = false;
   }
 }
 
 async function refreshInbox() {
-  if (!token || busy) return;
+  if (!connectedAddress || busy) return;
   busy = true;
 
   try {
-    const data = await api("/messages");
-    const messages = data["hydra:member"] || data.messages || [];
+    const path = `/inboxes/${safeAddressPath(connectedAddress)}/messages?limit=${MESSAGE_LIMIT}`;
+    const data = await api(path);
+    const messages = Array.isArray(data.messages) ? data.messages : [];
 
-    // The list endpoint returns summaries. Fetch all new message details in
-    // parallel instead of waiting for each request one after another.
     const fresh = messages
-      .filter(m => m && m.id && !renderedMessageIds.has(String(m.id)))
-      .reverse();
+      .filter(message => message && message.id && !renderedMessageIds.has(String(message.id)));
 
-    const detailed = await Promise.allSettled(
-      fresh.map(item => api("/messages/" + encodeURIComponent(item.id)))
+    const details = await Promise.allSettled(
+      fresh.map(item => api(`/inboxes/${safeAddressPath(connectedAddress)}/messages/${encodeURIComponent(item.id)}`))
     );
 
     const fragment = document.createDocumentFragment();
     let added = 0;
     let newestOtp = null;
     let newestSource = "";
+    const received = [];
 
-    for (let i = 0; i < detailed.length; i++) {
-      const result = detailed[i];
+    for (let i = 0; i < details.length; i++) {
+      const result = details[i];
       if (result.status !== "fulfilled") continue;
 
-      const message = result.value;
-      const id = String(message.id || fresh[i].id);
-      const rendered = createEmailElement(message);
-      fragment.append(rendered.article);
+      const message = result.value.message || result.value;
+      if (!message || !message.id) continue;
 
+      const id = String(message.id);
+      if (renderedMessageIds.has(id)) continue;
+
+      const rendered = createEmailElement(message);
+      received.push({message, article: rendered.article, code: rendered.code});
       renderedMessageIds.add(id);
       added++;
+    }
 
-      // Messages are processed oldest-to-newest, so the last valid code wins.
-      if (rendered.code) {
-        newestOtp = rendered.code;
-        newestSource = (message.subject || "No subject") +
-          " — " + (message.from?.address || "unknown sender");
+    // New messages are prepended, newest first. Sorting by receivedAt avoids
+    // depending on the order in which the provider returns detail responses.
+    received.sort((a, b) => new Date(b.message.receivedAt || 0) - new Date(a.message.receivedAt || 0));
+    for (const item of received) {
+      fragment.append(item.article);
+      if (!newestOtp && item.code) {
+        newestOtp = item.code;
+        newestSource = `${item.message.subject || "No subject"} — ${item.message.from || "unknown sender"}`;
       }
     }
 
     if (added) {
       if (renderedMessageIds.size === added) $("emails").replaceChildren();
-      $("emails").append(fragment);
+      $("emails").prepend(fragment);
     }
 
-    const total = renderedMessageIds.size;
+    // Keep only the newest ten displayed message IDs for this page session.
+    if (renderedMessageIds.size > MESSAGE_LIMIT) {
+      const ids = [...renderedMessageIds];
+      renderedMessageIds = new Set(ids.slice(-MESSAGE_LIMIT));
+    }
+
+    const total = Math.min(Number(data.total) || messages.length, MESSAGE_LIMIT);
     $("count").textContent = `${total} message${total === 1 ? "" : "s"}`;
 
-    if (!total) {
+    if (!messages.length) {
       $("emails").textContent = "Inbox is empty. Waiting for incoming email…";
       $("otp").textContent = "— — —";
       $("otpFrom").textContent = "No emails received yet.";
+      $("otpNote").textContent = "New messages will appear automatically.";
+      currentOtp = "";
+      $("copyOtp").disabled = true;
     } else if (newestOtp) {
       currentOtp = newestOtp;
       $("otp").textContent = newestOtp;
@@ -357,31 +521,37 @@ async function refreshInbox() {
     } else if (!currentOtp) {
       $("otp").textContent = "Not found";
       $("otpFrom").textContent = "No recognizable OTP in the received messages.";
+      $("copyOtp").disabled = true;
     }
 
     $("lastCheck").textContent = "Checked " + new Date().toLocaleTimeString();
-    if (added) {
-      $("status").textContent = `${added} new email(s) received in ${connectedAddress}.`;
-    }
+    if (added) $("status").textContent = `${added} new email(s) received in ${connectedAddress}.`;
+    else if (!$("status").textContent.startsWith("Inbox opened")) $("status").textContent = `Inbox is up to date. ${connectedAddress}`;
+    lastSeenNewest = messages[0]?.id || lastSeenNewest;
   } catch (error) {
     $("status").textContent = "Inbox refresh error: " + error.message;
-    if (/401|unauthorized|token/i.test(error.message)) {
-      clearInterval(timer);
-      token = null;
-      $("state").textContent = "Session expired";
-    }
+    if (/429/.test(error.message)) $("lastCheck").textContent = "Rate limited";
   } finally {
     busy = false;
   }
 }
 
 $("start").addEventListener("click", startInbox);
-$("copyOtp").addEventListener("click", async () => {
-  if (!currentOtp) return;
-  await navigator.clipboard.writeText(currentOtp);
-  $("copyOtp").textContent = "Copied!";
-  setTimeout(() => $("copyOtp").textContent = "Copy OTP", 1300);
+$("random").addEventListener("click", () => {
+  $("username").value = randomUsername();
+  if ($("domain").value) startInbox();
 });
+$("username").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !$("start").disabled) startInbox();
+});
+$("copyAddress").addEventListener("click", () => copyText(connectedAddress, $("copyAddress"), "Copied"));
+$("openProvider").addEventListener("click", () => {
+  if (providerWebUrl) window.open(providerWebUrl, "_blank", "noopener,noreferrer");
+});
+$("copyOtp").addEventListener("click", () => {
+  if (currentOtp) copyText(currentOtp, $("copyOtp"), "Copied!");
+});
+
 loadDomains();
 </script>
 </body>

@@ -1,247 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f5"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Privacy Policy | CupX</title><meta name="description" content="A clear explanation of what information CupX may collect, why we use it, and the choices available to you."><style>
 
-<link rel="icon" type="image/png" href="/favicon.png">
+:root{--ink:#11120f;--muted:#696b65;--paper:#f8f8f5;--white:#fff;--line:#e8e9e3;--green:#42d045;--blue:#76d0fa;--peach:#fbc494;--yellow:#fdfa4a;--width:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(var(--width),calc(100% - 48px));margin-inline:auto}
+.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(17,18,15,.07)}.brand{display:inline-flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.8px}.brand img{width:42px;height:42px;object-fit:contain}.nav{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:600}.nav a:not(.nav-cta){color:#555750}.nav a:not(.nav-cta):hover{color:var(--ink)}.nav-cta,.button-dark{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 19px;font-size:13px;font-weight:700;transition:transform .2s,background .2s}.nav-cta:hover,.button-dark:hover{transform:translateY(-2px);background:#30312c}.menu-toggle{display:none;border:0;background:transparent;padding:8px;cursor:pointer;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:32px 0 26px}.footer-main{display:flex;justify-content:space-between;align-items:start;gap:30px}.footer-brand p{margin:10px 0 0;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:23px;color:#5e6059;font-size:12px;font-weight:600}.footer-bottom{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#85877f;font-size:11px}.socials{display:flex;gap:17px}
+@media(max-width:620px){.wrap{width:min(var(--width),calc(100% - 34px))}.site-header{height:70px}.brand{font-size:19px}.brand img{width:37px;height:37px}.menu-toggle{display:block}.nav{display:none;position:absolute;z-index:10;top:70px;left:0;right:0;padding:20px 22px 24px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:19px}.nav.open{display:flex}.nav-cta{align-self:flex-start}.footer-main,.footer-bottom{flex-direction:column}.footer-links{gap:15px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-<meta name="description" content="CupX Privacy Policy">
+.contact-page{padding:76px 0 96px}
+.contact-heading{max-width:760px;margin-bottom:42px}
+.contact-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#555750;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.contact-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(66,208,69,.13)}
+.contact-heading h1{margin:22px 0 15px;font-size:clamp(48px,7vw,78px);line-height:.96;letter-spacing:-5px;font-weight:800}
+.contact-heading h1 span{position:relative;white-space:nowrap;z-index:0}.contact-heading h1 span:after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:10px;border-radius:99px;background:var(--yellow);z-index:-1;transform:rotate(-2deg)}
+.contact-heading p{max-width:590px;margin:0;color:var(--muted);font-size:16px;line-height:1.8}
+.contact-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:start}
+.contact-side,.contact-form-card{border:1px solid var(--line);border-radius:25px;background:#fff}
+.contact-side{padding:32px;background:linear-gradient(145deg,#fdfa4a 0%,#fbc494 48%,#76d0fa 100%)}
+.contact-side h2,.contact-form-card h2{margin:0;font-size:24px;letter-spacing:-.8px}
+.contact-side-intro{margin:10px 0 25px;color:#34362f;font-size:14px;line-height:1.75}
+.contact-method{display:flex;gap:15px;align-items:center;padding:17px 0;border-top:1px solid rgba(17,18,15,.16)}
+.contact-method-icon{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 12px rgba(17,18,15,.08)}.contact-method-icon svg{width:27px;height:27px;display:block}
+.contact-method small{display:block;margin-bottom:4px;color:#42443d;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.contact-method a{font-size:15px;font-weight:800;overflow-wrap:anywhere}.contact-method a:hover{text-decoration:underline;text-underline-offset:3px}
+.contact-socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:23px}.contact-socials a{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid rgba(17,18,15,.13);border-radius:999px;background:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(17,18,15,.06);transition:transform .18s,box-shadow .18s}.contact-socials a:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(17,18,15,.11)}.contact-socials svg{width:23px;height:23px;display:block;flex:none}
+.contact-form-card{padding:30px;box-shadow:0 15px 45px rgba(17,18,15,.035)}
+.form-intro{margin:8px 0 24px;color:var(--muted);font-size:13px;line-height:1.7}
+.contact-form{display:grid;gap:16px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px}.field label{font-size:12px;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #dedfd8;border-radius:12px;background:#fbfbf9;padding:13px 14px;color:var(--ink);font:inherit;font-size:14px;outline:none;transition:border-color .18s,box-shadow .18s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8acb8b;box-shadow:0 0 0 3px rgba(66,208,69,.12)}.field textarea{min-height:145px;resize:vertical;line-height:1.6}.field input::placeholder,.field textarea::placeholder{color:#a0a198}
+.form-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:2px}.form-note{max-width:260px;color:#85877f;font-size:11px;line-height:1.55}.send-button{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:var(--ink);color:#fff;padding:14px 21px;font:inherit;font-size:13px;font-weight:800;transition:transform .2s,background .2s}.send-button:hover{transform:translateY(-2px);background:#30312c}.send-button:disabled{opacity:.65;cursor:wait;transform:none}
+.form-status{display:none;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.5}.form-status.show{display:block}.form-status.success{background:#e9f8e9;color:#205c25}.form-status.error{background:#fff0ed;color:#963b2c}.honeypot{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.contact-footnote{margin-top:24px;color:#34362f;font-size:12px;line-height:1.75}
+@media(max-width:760px){.contact-page{padding:54px 0 70px}.contact-layout{grid-template-columns:1fr}.contact-heading h1{letter-spacing:-3.5px}.contact-side{order:2}.contact-form-card{order:1}}
+@media(max-width:480px){.contact-heading p{font-size:14px}.contact-form-card,.contact-side{padding:22px;border-radius:20px}.form-row{grid-template-columns:1fr}.form-bottom{align-items:stretch;flex-direction:column}.send-button{width:100%}}
 
-<title>Privacy Policy - CupX</title>
-
-<style>
-
-body {
-margin:0;
-font-family:Arial, Helvetica, sans-serif;
-background-color:#0f172a;
-color:#e5e7eb;
-overflow-x:hidden;
-}
-
-/* Header */
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:16px 20px;
-background-color:#020617;
-}
-
-header h1{
-margin:0;
-font-size:22px;
-}
-
-.menu-btn{
-font-size:30px;
-cursor:pointer;
-background:none;
-border:none;
-color:#e5e7eb;
-}
-
-/* Overlay Menu */
-
-.overlay{
-position:fixed;
-top:0;
-right:-100%;
-width:66%;
-height:100vh;
-background:#020617;
-padding:40px 25px;
-box-sizing:border-box;
-transition:right 0.3s ease;
-display:flex;
-flex-direction:column;
-gap:20px;
-z-index:1000;
-}
-
-.overlay a{
-color:#e5e7eb;
-text-decoration:none;
-font-size:18px;
-}
-
-.overlay a:hover{
-color:#38bdf8;
-}
-
-.overlay.active{
-right:0;
-}
-
-/* Content */
-
-section{
-padding:50px 20px;
-max-width:900px;
-margin:auto;
-}
-
-h1{
-font-size:30px;
-margin-bottom:10px;
-}
-
-h2{
-margin-top:30px;
-}
-
-p{
-opacity:0.9;
-line-height:1.6;
-}
-
-/* Buttons */
-
-.btn{
-display:inline-block;
-margin:10px 10px 10px 0;
-padding:8px 14px;
-background:#38bdf8;
-color:#020617;
-border-radius:5px;
-text-decoration:none;
-font-weight:bold;
-border:none;
-cursor:pointer;
-}
-
-.btn.secondary{
-background:#020617;
-color:#38bdf8;
-border:1px solid #38bdf8;
-}
-
-/* Footer */
-
-footer{
-text-align:center;
-padding:20px;
-font-size:13px;
-background-color:#020617;
-opacity:0.8;
-margin-top:40px;
-}
-
-</style>
-
-</head>
-
-<body>
-
-<header>
-<h1>CupX Corporation</h1>
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-</header>
-
-<div class="overlay" id="overlay">
-<a href="javascript:void(0)" onclick="toggleMenu()">Close ✕</a>
-<a href="https://auth.cupx.in">Sign In / Sign Up</a>
-<a href="/tools/">Tools</a>
-<a href="/about/">About</a>
-<a href="/contact/">Contact</a>
-</div>
-
-<section>
-
-<button class="btn secondary" onclick="history.back()">← Back</button>
-<a href="/" class="btn secondary">Home</a>
-<button class="btn" onclick="downloadPolicy()">Download Privacy Policy</button>
-
-<h1>Privacy Policy</h1>
-
-<p>Last Updated: April 2026</p>
-
-<p>At CupX, we value your privacy. This Privacy Policy explains how we collect, use, and protect your information when you use CupX services.</p>
-
-<h2>Information We Collect</h2>
-
-<p>We may collect the following information:</p>
-
-<p>
-• Name<br>
-• Email address<br>
-• Phone number<br>
-• Login information<br>
-• Transaction data<br>
-• Usage information
-</p>
-
-<h2>How We Use Information</h2>
-
-<p>We use your information to:</p>
-
-<p>
-• Provide services<br>
-• Improve user experience<br>
-• Maintain security<br>
-• Prevent fraud<br>
-• Communicate updates
-</p>
-
-<h2>Cookies</h2>
-
-<p>CupX may use cookies to improve functionality and user experience. You can disable cookies in your browser settings.</p>
-
-<h2>Data Security</h2>
-
-<p>We implement reasonable security measures to protect your data. However, no system is completely secure.</p>
-
-<h2>Third-Party Services</h2>
-
-<p>CupX may use third-party services such as authentication providers, hosting platforms, and analytics tools.</p>
-
-<h2>User Rights</h2>
-
-<p>You may:</p>
-
-<p>
-• Request data deletion<br>
-• Update your information<br>
-• Contact us regarding privacy concerns
-</p>
-
-<h2>Changes to Policy</h2>
-
-<p>We may update this Privacy Policy from time to time.</p>
-
-<h2>Contact</h2>
-
-<div>
-<a href="mailto:legal@cupx.in" class="btn">Email Legal</a>
-<a href="mailto:support@cupx.in" class="btn secondary">Email Support</a>
-</div>
-
-</section>
-
-<footer>
-© 2026 CupX Corporation · All rights reserved
-</footer>
-
-<script>
-
-function toggleMenu(){
-const overlay=document.getElementById("overlay");
-overlay.classList.toggle("active");
-}
-
-function downloadPolicy(){
-const element = document.createElement('a');
-const text = document.body.innerText;
-const file = new Blob([text], {type: 'text/plain'});
-element.href = URL.createObjectURL(file);
-element.download = "CupX-Privacy-Policy.txt";
-document.body.appendChild(element);
-element.click();
-}
-
-</script>
-
-</body>
-</html>
+/* Legal page visual system */
+.legal-page{padding:62px 0 92px}.legal-hero{position:relative;overflow:hidden;padding:clamp(30px,5vw,58px);border:1px solid rgba(17,18,15,.08);border-radius:30px;background:linear-gradient(120deg,#fdfa4a 0%,#fbc494 46%,#76d0fa 100%);box-shadow:0 18px 50px rgba(17,18,15,.055)}.legal-hero:after{content:"";position:absolute;width:240px;height:240px;right:-65px;top:-100px;border:34px solid rgba(255,255,255,.35);border-radius:50%;pointer-events:none}.legal-kicker{display:inline-flex;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.65);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.legal-hero h1{position:relative;z-index:1;margin:23px 0 12px;font-size:clamp(42px,6.8vw,72px);line-height:1;letter-spacing:-4px}.legal-hero p{position:relative;z-index:1;max-width:650px;margin:0;color:#34362f;font-size:16px;line-height:1.75}.legal-meta{position:relative;z-index:1;display:inline-block;margin-top:23px;padding:9px 13px;border:1px solid rgba(17,18,15,.13);border-radius:99px;background:rgba(255,255,255,.55);font-size:11px;font-weight:700}.legal-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;align-items:start;margin-top:26px}.legal-toc{position:sticky;top:22px;padding:23px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(17,18,15,.035)}.legal-toc>strong{display:block;margin-bottom:15px;color:#85877f;font-size:10px;letter-spacing:1.2px}.legal-toc nav{display:grid;gap:3px}.legal-toc a{padding:8px 10px;border-radius:9px;color:#555750;font-size:12px;font-weight:600;line-height:1.4}.legal-toc a:hover{background:#f1f8ed;color:#1b5d20}.legal-content{min-width:0;padding:clamp(22px,4vw,42px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 12px 38px rgba(17,18,15,.035)}.legal-content>section{padding:0 0 24px;margin:0 0 25px;border-bottom:1px solid #eceee8;scroll-margin-top:22px}.legal-content>section h2{margin:0 0 11px;font-size:20px;letter-spacing:-.5px}.legal-content>section h2:before{content:"";display:inline-block;width:8px;height:8px;margin:0 10px 3px 0;border-radius:3px;background:var(--green)}.legal-content>section:nth-of-type(3n+2) h2:before{background:var(--blue)}.legal-content>section:nth-of-type(3n) h2:before{background:var(--peach)}.legal-content p{margin:0;color:#555750;font-size:14px;line-height:1.85}.legal-end{margin-top:28px;padding:22px 24px;border-radius:16px;background:linear-gradient(110deg,#effbea,#eef8ff 60%,#fff5eb);color:#3f433b;font-size:13px;line-height:1.7}.legal-end strong{color:var(--ink)}.legal-end a{font-weight:800;text-decoration:underline;text-underline-offset:3px}.legal-faq{margin-top:34px;padding-top:27px;border-top:1px solid var(--line)}.legal-faq h2{margin:0 0 8px;font-size:26px;letter-spacing:-1px}.legal-faq>p{margin:0 0 18px;color:var(--muted);font-size:13px}.legal-faq details{margin:10px 0;border:1px solid #e8e9e3;border-radius:14px;background:#fcfcfa;overflow:hidden}.legal-faq summary{position:relative;cursor:pointer;list-style:none;padding:17px 46px 17px 18px;font-size:13px;font-weight:800}.legal-faq summary::-webkit-details-marker{display:none}.legal-faq summary:after{content:"+";position:absolute;right:17px;top:11px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#fdfa4a;font-size:19px;font-weight:600}.legal-faq details[open] summary:after{content:"−";background:#dff5df}.legal-faq details p{padding:0 18px 17px;color:#5e6059;font-size:13px;line-height:1.75}.legal-content>section:last-of-type{margin-bottom:0}@media(max-width:800px){.legal-layout{grid-template-columns:1fr}.legal-toc{position:static}.legal-toc nav{grid-template-columns:repeat(2,minmax(0,1fr))}.legal-page{padding:42px 0 65px}}@media(max-width:520px){.legal-hero{border-radius:22px}.legal-hero h1{letter-spacing:-2.5px}.legal-hero p{font-size:14px}.legal-toc nav{grid-template-columns:1fr}.legal-content{padding:22px 18px}.legal-content>section h2{font-size:18px}}
+</style></head><body><header class="wrap site-header"><a class="brand" href="/" aria-label="CupX home"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+CjxwYXRoIGZpbGw9IiMwMTAxMDEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ3OSwzMTkgTDQ3OCwzMjAgTDQ3NCwzMjAgTDQ3MywzMjEgTDQ2NiwzMjIgTDQ2MSwzMjUgTDQ1OSwzMjUgTDQ0NiwzMzQgTDQzOCwzNDMgTDQzMCwzNTkgTDQyOSwzNjkgTDQyOCwzNzAgTDQyOCwzODMgTDQyOSwzODQgTDQzMCwzOTMgTDQzMywzOTkgTDQzMyw0MDEgTDQ0Miw0MTQgTDQ1MSw0MjIgTDQ2NCw0MjkgTDQ3MCw0MzEgTDQ3NCw0MzEgTDQ3NSw0MzIgTDQ5NSw0MzIgTDQ5Niw0MzEgTDUwMCw0MzEgTDUwMSw0MzAgTDUwNyw0MjkgTDUxOCw0MjMgTDUyMiw0MjAgTDUzMyw0MDggTDU0MCwzOTUgTDU0MiwzODkgTDU0MiwzODQgTDU0MywzODMgTDU0MywzNzkgTDU0MiwzNzggTDU0MiwzNjMgTDUzNCwzNDUgTDUyMSwzMzEgTDUxNSwzMjcgTDUwMSwzMjEgTDQ5MywzMjAgTDQ5MiwzMTlaIE00NzYsMzMwIEw0NzcsMzMxIEw0ODAsMzMwIEw0OTIsMzMwIEw0OTMsMzMxIEw0OTYsMzMxIEw1MDIsMzMzIEw1MTMsMzM5IEw1MjYsMzUzIEw1MjgsMzU5IEw1MzEsMzY0IEw1MzEsMzY4IEw1MzIsMzY5IEw1MzEsMzg4IEw1MjksMzk0IEw1MjQsNDAyIEw1MTAsNDE1IEw1MDIsNDE5IEw0OTIsNDIxIEw0OTEsNDIyIEw0NzksNDIyIEw0NzgsNDIxIEw0NzMsNDIxIEw0NzEsNDE5IEw0NjksNDIwIEw0NjcsNDE4IEw0NTksNDE0IEw0NDcsNDAzIEw0NDAsMzkwIEw0NDAsMzg3IEw0MzgsMzg1IEw0MzgsMzY4IEw0NDAsMzY2IEw0NDAsMzYzIEw0NDUsMzUyIEw0NDgsMzQ4IEw0NjAsMzM3IEw0NzAsMzMyIEw0NzQsMzMyWiBNMTMxLDM3NSBMMTMxLDM4OCBMMTM1LDM5OCBMMTM3LDQwMSBMMTQzLDQwNiBMMTUzLDQxMCBMMTYzLDQxMCBMMTY0LDQxMSBMMjA3LDQxMSBMMjA4LDQxMCBMMjI3LDQxMSBMMjI4LDQxMCBMMjM0LDQxMCBMMjQwLDQwNyBMMjQzLDQxMCBMMjQzLDQxNiBMMjQ2LDQyMyBMMjUxLDQyOCBMMjU3LDQzMSBMMzQ1LDQzMSBMMzQ4LDQzNCBMMzUyLDQ0NCBMMzYwLDQ1NiBMMzcwLDQ2OCBMMzg0LDQ4MiBMMzk4LDQ5MyBMNDA0LDQ5NiBMNDA5LDUwMCBMNDMzLDUxMSBMNDM5LDUxMyBMNDQyLDUxMyBMNDQzLDUxNCBMNDQ2LDUxNCBMNDQ3LDUxNSBMNDUwLDUxNSBMNDUxLDUxNiBMNDU0LDUxNiBMNDU1LDUxNyBMNDYwLDUxNyBMNDYxLDUxOCBMNDY2LDUxOCBMNDY3LDUxOSBMNDg2LDUyMCBMNDg3LDUxOSBMNDk5LDUxOSBMNTAwLDUxOCBMNTEyLDUxNyBMNTEzLDUxNiBMNTE2LDUxNiBMNTE3LDUxNSBMNTIwLDUxNSBMNTM1LDUwOSBMNTM4LDUwOSBMNTQwLDUxMCBMNTQyLDUxMyBMNTY5LDU0MCBMNTcwLDU0MCBMNTkxLDU2MiBMNTkyLDU2MiBMNjAxLDU3MSBMNjA4LDU3NSBMNjE2LDU3NiBMNjE3LDU3NyBMNjI2LDU3NyBMNjI3LDU3NiBMNjMxLDU3NiBMNjQxLDU3MiBMNjQ3LDU2NyBMNjU0LDU1NiBMNjU2LDU1MCBMNjU2LDUzNiBMNjU1LDUzNSBMNjU1LDUzMSBMNjUyLDUyNSBMNTk4LDQ3MCBMNjExLDQ1MyBMNjIyLDQzMiBMNjIyLDQzMCBMNjI1LDQyNSBMNjMwLDQxMCBMNjMyLDM5NyBMNjMzLDM5NiBMNjMzLDM4OCBMNjM0LDM4NyBMNjM0LDM2NSBMNjMzLDM2NCBMNjMzLDM1NCBMNjMyLDM1MyBMNjMxLDM0MiBMNjMwLDM0MSBMNjMwLDMzOCBMNjI5LDMzNyBMNjI5LDMzNCBMNjI4LDMzMyBMNjI4LDMzMCBMNjI1LDMyMSBMNjE2LDMwMiBMNjA3LDI4OCBMNjAwLDI3OSBMNTgzLDI2MiBMNTcwLDI1MiBMNTU5LDI0NiBMNTU3LDI0NCBMNTM3LDIzNSBMNTMxLDIzMyBMNTI4LDIzMyBMNTI0LDIzMSBMNTE2LDIzMCBMNTE1LDIyOSBMNTEwLDIyOSBMNTA5LDIyOCBMNTAxLDIyOCBMNTAwLDIyNyBMNDc0LDIyNyBMNDczLDIyOCBMNDY1LDIyOCBMNDY0LDIyOSBMNDU5LDIyOSBMNDU4LDIzMCBMNDQ5LDIzMSBMNDQ1LDIzMyBMNDQyLDIzMyBMNDMzLDIzNiBMNDExLDI0NiBMNDA5LDI0OCBMMzk4LDI1NCBMMzg0LDI2NSBMMzY0LDI4NiBMMzUyLDMwNCBMMzUxLDMwNCBMMzQ1LDI5OCBMMzM5LDI5NiBMMjc5LDI5NiBMMjc4LDI5NyBMMjY2LDI5NyBMMjY1LDI5NiBMMjI4LDI5NiBMMjI3LDI5NyBMMjI0LDI5NyBMMjE1LDMwMiBMMjA5LDMwOCBMMjA0LDMyMCBMMjA0LDMzMSBMMjA1LDMzMiBMMjA1LDMzNSBMMjA5LDM0MiBMMjE4LDM1MCBMMjE2LDM1MiBMMTc2LDM1MiBMMTc1LDM1MyBMMTU2LDM1MyBMMTU1LDM1NCBMMTQ5LDM1NSBMMTQyLDM1OSBMMTM1LDM2NlogTTUyNyw0NDUgTDUzMiw0NDIgTDUzNSw0NDIgTDUzNCw0NDEgTDUzNiw0MzkgTDUzOSw0NDEgTDU0NSw0NDEgTDU0Nyw0MzkgTDU1MCw0NDIgTDU1NSw0NDQgTDY0Miw1MzIgTDY0NCw1MzggTDY0NCw1NDkgTDY0Miw1NTUgTDYzNSw1NjIgTDYyNiw1NjYgTDYxNiw1NjYgTDYwOCw1NjIgTDUyMSw0NzQgTDUxOSw0NjkgTDUxOSw0NTYgTDUyNCw0NDhaIE0zNDgsMzcyIEwzNDgsNDE0IEwzNDUsNDE4IEwzNDAsNDIxIEwyNjIsNDIxIEwyNTUsNDE1IEwyNTUsMzczIEwyNTcsMzcxIEwzMDAsMzk5IEwzMDQsMzk4IEwzNDYsMzcwWiBNMTQyLDM3OCBMMTQ1LDM3MiBMMTQ5LDM2OCBMMTU3LDM2NCBMMjMxLDM2NCBMMjM3LDM2NyBMMjQzLDM3NCBMMjQ0LDM3NyBMMjQ0LDM4NiBMMjQxLDM5MiBMMjM3LDM5NiBMMjMyLDM5OSBMMjI5LDM5OSBMMjI4LDQwMCBMMTUzLDM5OSBMMTUxLDM5OCBMMTQzLDM4OSBMMTQyLDM4NlogTTI1NywzNTggTDI2MCwzNTUgTDM0MiwzNTUgTDM0NiwzNTkgTDM0NiwzNjEgTDMxNCwzODQgTDMxMiwzODQgTDMwNCwzOTAgTDMwMCwzOTEgTDI2MSwzNjUgTDI1NywzNjFaIE0yMTYsMzMwIEwyMTYsMzIwIEwyMTksMzE0IEwyMjQsMzA5IEwyMjksMzA3IEwzMzcsMzA3IEwzMzksMzA4IEwzNDUsMzE1IEwzNDQsMzIzIEwzNDEsMzMwIEwzMzEsMzQwIEwzMjcsMzQyIEwyMjcsMzQyIEwyMjMsMzQwIEwyMTksMzM2WiBNNDc5LDI5NiBMNDgwLDI5NyBMNTAwLDI5OCBMNTAxLDI5OSBMNTA0LDI5OSBMNTEzLDMwMiBMNTI1LDMwOCBMNTM1LDMxNSBMNTQ1LDMyNSBMNTU0LDMzOCBMNTYwLDM1MiBMNTYwLDM1NSBMNTYyLDM2MCBMNTYyLDM2NSBMNTYzLDM2NiBMNTYzLDM4MSBMNTYyLDM4MiBMNTYyLDM4NyBMNTYxLDM4OCBMNTYwLDM5NSBMNTU0LDQwOCBMNTU0LDQxMCBMNTQzLDQyNiBMNTQwLDQyOSBMNTM3LDQyOSBMNTM2LDQzMCBMNTMzLDQzMCBMNTI0LDQzMyBMNTEwLDQ0NSBMNTA0LDQ0NiBMNTAzLDQ0NyBMNDk4LDQ0NyBMNDk3LDQ0OCBMNDc3LDQ0OCBMNDc2LDQ0NyBMNDcxLDQ0NyBMNDcwLDQ0NiBMNDYyLDQ0NSBMNDU2LDQ0MiBMNDU0LDQ0MiBMNDM4LDQzMyBMNDI1LDQyMSBMNDE3LDQxMCBMNDEyLDM5OSBMNDEwLDM4OSBMNDA5LDM4OCBMNDA5LDM3OSBMNDA4LDM3OCBMNDA5LDM1NyBMNDEyLDM0OCBMNDE0LDM0NSBMNDE0LDM0MyBMNDIyLDMzMCBMNDM2LDMxNSBMNDQ5LDMwNiBMNDYwLDMwMSBMNDcwLDI5OSBMNDcxLDI5OCBMNDc3LDI5OFogTTQ3OSwyMzggTDUwNCwyMzkgTDUwNSwyNDAgTDUxNSwyNDEgTDUxNiwyNDIgTDUxOSwyNDIgTDUyMCwyNDMgTDUyMywyNDMgTDUyNywyNDUgTDUzMywyNDYgTDU1NSwyNTYgTDU1NywyNTggTDU2MCwyNTkgTDU2NCwyNjMgTDU3MCwyNjYgTDU3NywyNzMgTDU3OCwyNzMgTDU4OSwyODQgTDU5NiwyOTMgTDU5NywyOTYgTDYwNCwzMDUgTDYwNiwzMTEgTDYxMCwzMTcgTDYxMCwzMTkgTDYxNCwzMjYgTDYxOSwzNDEgTDYyMSwzNTcgTDYyMiwzNTggTDYyMiwzNzQgTDYyNCwzNzYgTDYyNCwzODYgTDYyMiwzODggTDYyMSwzODcgTDYyMCw0MDIgTDYxNyw0MDkgTDYxNyw0MTMgTDYxMyw0MjUgTDYxMSw0MjcgTDYwOSw0MzMgTDU5Niw0NTQgTDU4OSw0NjEgTDU4OCw0NjEgTDU2MSw0MzUgTDU1Niw0MzMgTDU1NCw0MzEgTDU1NSw0MjcgTDU2Miw0MTggTDU3MCw0MDAgTDU3MSwzOTEgTDU3MywzODYgTDU3MywzNjMgTDU3MiwzNjIgTDU3MCwzNDkgTDU2NywzNDMgTDU2NywzNDEgTDU2MiwzMzIgTDU2MiwzMzAgTDU1OSwzMjcgTDU1OCwzMjMgTDU1NSwzMjEgTDU1MywzMTcgTDU0MSwzMDYgTDUyNSwyOTYgTDUwOSwyOTAgTDUwNSwyOTAgTDQ5OSwyODggTDQ3NCwyODggTDQ3MywyODkgTDQ2OCwyODkgTDQ2NywyOTAgTDQ2NSwyODkgTDQ1NiwyOTIgTDQ1MSwyOTUgTDQ0MSwyOTggTDQzNywzMDIgTDQzMCwzMDYgTDQxOSwzMTYgTDQxMCwzMjggTDQwMiwzNDQgTDQwMiwzNDcgTDM5OSwzNTQgTDM5OSwzNTcgTDM5OCwzNTggTDM5OCwzNjYgTDM5NywzNjcgTDM5NywzODMgTDM5OCwzODQgTDM5OCwzODggTDQwMCwzOTEgTDM5OSwzOTIgTDM5OSwzOTYgTDQwMSwzOTggTDQwMSw0MDEgTDQwMyw0MDQgTDQwNCw0MDkgTDQxNSw0MjYgTDQzMiw0NDIgTDQzNSw0NDMgTDQ0Miw0NDggTDQ2Miw0NTYgTDQ3Myw0NTcgTDQ3Nyw0NTkgTDQ5Myw0NTkgTDQ5NCw0NTggTDUwMCw0NTggTDUwNCw0NTYgTDUwNiw0NTYgTDUwOCw0NTggTDUwOCw0NjkgTDUxMyw0ODIgTDUyOCw0OTcgTDUyOCw0OTkgTDUyNCw1MDIgTDUxNSw1MDUgTDUxMSw1MDUgTDUwMiw1MDggTDUwMCw1MDcgTDQ5OCw1MDggTDQ5Myw1MDggTDQ5Miw1MDkgTDQ5MCw1MDggTDQ2NSw1MDggTDQ2NCw1MDcgTDQ1OSw1MDcgTDQ1OCw1MDYgTDQ1MCw1MDUgTDQzNSw1MDAgTDQzMiw0OTggTDQyNyw0OTcgTDQyNSw0OTUgTDQxOCw0OTIgTDQxNSw0ODkgTDQxMSw0ODggTDQwOSw0ODYgTDQwNiw0ODUgTDM5OCw0NzcgTDM5MSw0NzMgTDM3OSw0NjEgTDM2NCw0NDEgTDM1Niw0MjUgTDM1Niw0MjMgTDM2MCw0MTYgTDM2MCw0MTIgTDM2MSw0MTEgTDM2MSw0MDggTDM2MCw0MDcgTDM2MCw0MDEgTDM2MSw0MDAgTDM2MSwzOTYgTDM2MCwzOTUgTDM2MCwzNTYgTDM1OCwzNTIgTDM0OSwzNDUgTDM1MSwzNDEgTDM1MSwzMzggTDM1NiwzMjMgTDM2NiwzMDQgTDM4MSwyODQgTDQwMiwyNjUgTDQwOCwyNjEgTDQxNSwyNTggTDQyMCwyNTQgTDQyOSwyNTAgTDQzMSwyNTAgTDQ0MywyNDQgTDQ1NiwyNDIgTDQ1NywyNDEgTDQ2MSwyNDEgTDQ2MiwyNDAgTDQ3OCwyMzlaIi8+CjxwYXRoIGZpbGw9IiM3NmQwZmEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ3OSwyMzkgTDQ3OCwyNDAgTDQ2MywyNDEgTDQ2MiwyNDIgTDQ1OCwyNDIgTDQ1NywyNDMgTDQ1MywyNDMgTDQ1MiwyNDQgTDQ0OCwyNDQgTDQ0NywyNDUgTDQ0MSwyNDYgTDQzNCwyNTAgTDQzMiwyNTAgTDQxOSwyNTYgTDQxNiwyNTkgTDQwOCwyNjIgTDQwMSwyNjcgTDM5NCwyNzQgTDM4NSwyODEgTDM2OCwzMDMgTDM2MywzMTMgTDM2MSwzMTUgTDM2MCwzMTkgTDM1OCwzMjEgTDM1MCwzNDUgTDM1NSwzNDggTDM2MSwzNTUgTDM2MSwzNzEgTDM2MiwzNzIgTDM2Miw0MTMgTDM2MSw0MTQgTDM2MSw0MTcgTDM1Nyw0MjMgTDM1Nyw0MjUgTDM2NCw0MzkgTDM3MSw0NDggTDM3NSw0NTUgTDM4Miw0NjIgTDM4Miw0NjMgTDM5NSw0NzUgTDM5Nyw0NzUgTDQwMSw0NzggTDQwNSw0ODMgTDQxNSw0ODggTDQyMCw0OTIgTDQyNiw0OTQgTDQyOCw0OTYgTDQzMyw0OTcgTDQzNiw0OTkgTDQ0OCw1MDMgTDQ1MSw1MDMgTDQ1Niw1MDUgTDQ2MCw1MDUgTDQ2MSw1MDYgTDQ2Nyw1MDYgTDQ2OCw1MDcgTDQ5NSw1MDcgTDQ5Niw1MDYgTDUwNSw1MDYgTDUxMCw1MDQgTDUxNCw1MDQgTDUyNyw0OTkgTDUyNyw0OTcgTDUxMiw0ODIgTDUwOCw0NzQgTDUwOCw0NzAgTDUwOSw0NjggTDUwNiw0NjQgTDUwNyw0NjIgTDUwNyw0NTcgTDUwMSw0NTkgTDQ5Niw0NTkgTDQ5NSw0NjAgTDQ3NCw0NjAgTDQ3MSw0NTggTDQ2MSw0NTcgTDQ1Miw0NTQgTDQzMyw0NDQgTDQyMyw0MzYgTDQxMCw0MjEgTDQwMiw0MDcgTDQwMCwzOTkgTDM5OCwzOTcgTDM5NywzOTQgTDM5OCwzOTMgTDM5OCwzOTAgTDM5NiwzODUgTDM5NiwzNzcgTDM5NSwzNzYgTDM5NiwzNzUgTDM5NywzNTcgTDQwMSwzNDYgTDQwMSwzNDMgTDQwOCwzMjkgTDQxNiwzMTggTDQzMSwzMDQgTDQzNywzMDEgTDQ0MSwyOTcgTDQ2NCwyODggTDQ3MSwyODggTDQ3MiwyODcgTDQ3NywyODcgTDQ3OCwyODYgTDUwMSwyODcgTDUwNiwyODkgTDUxMCwyODkgTDUxOSwyOTMgTDUyMSwyOTMgTDUzMSwyOTggTDUzNywzMDMgTDU0MCwzMDQgTDU0NiwzMTAgTDU0NywzMTAgTDU1NSwzMTggTDU1NywzMjIgTDU2MCwzMjQgTDU2MCwzMjYgTDU2MywzMzAgTDU2NCwzMzQgTDU3MCwzNDUgTDU3MSwzNTEgTDU3MiwzNTIgTDU3MiwzNTYgTDU3NCwzNjEgTDU3NSwzODEgTDU3NCwzODIgTDU3NCwzODcgTDU3MiwzOTIgTDU3MSw0MDEgTDU2OCw0MDcgTDU2OCw0MDkgTDU2Niw0MTEgTDU2NSw0MTUgTDU2MCw0MjMgTDU1Nyw0MjYgTDU1NSw0MzEgTDU2NSw0MzcgTDU4OCw0NjAgTDU4OSw0NjAgTDU5Niw0NTIgTDU5OCw0NDcgTDYwNSw0MzggTDYxMiw0MjQgTDYxNiw0MTIgTDYxNiw0MDggTDYxOSw0MDEgTDYyMCwzODQgTDYyMSwzODMgTDYyMSwzNjEgTDYyMCwzNjAgTDYyMCwzNTMgTDYxOSwzNTIgTDYxOCwzNDIgTDYxNiwzMzkgTDYxNSwzMzIgTDYwOSwzMTkgTDYwOSwzMTcgTDYwNSwzMTIgTDYwNSwzMTAgTDU5OSwyOTkgTDU5NSwyOTUgTDU5NCwyOTIgTDU4NywyODMgTDU3OSwyNzUgTDU1OCwyNTkgTDUzMiwyNDcgTDUyNiwyNDUgTDUyMywyNDUgTDUyMiwyNDQgTDUxOSwyNDQgTDUxOCwyNDMgTDUxNSwyNDMgTDUxNCwyNDIgTDUwOSwyNDIgTDUwOCwyNDEgTDQ5MywyNDAgTDQ5MiwyMzlaIi8+CjxwYXRoIGZpbGw9IiNmYmM0OTQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTM0NywzNzEgTDMzOCwzNzYgTDMwMyw0MDAgTDI5OSw0MDAgTDI1OSwzNzMgTDI1NiwzNzIgTDI1Niw0MTQgTDI1Nyw0MTYgTDI2MSw0MTkgTDMxMyw0MTkgTDMxNCw0MjAgTDM0MCw0MjAgTDM0Myw0MTggTDM0Nyw0MTNaIE0yNTgsMzU4IEwyNTgsMzYxIEwyNjAsMzYzIEwyNzQsMzcyIEwyODAsMzc3IEwyODIsMzc3IEwyODUsMzgwIEwzMDAsMzkwIEwzMDIsMzkwIEwzMTMsMzgyIEwzMTcsMzgxIEwzMjEsMzc3IEwzNDEsMzY0IEwzNDUsMzYwIEwzNDUsMzU5IEwzNDEsMzU2IEwyNjAsMzU2WiBNNDgxLDMzMSBMNDgwLDMzMiBMNDc2LDMzMiBMNDczLDMzNCBMNDcxLDMzMyBMNDU5LDMzOSBMNDU1LDM0MiBMNDQ3LDM1MSBMNDQ2LDM1MSBMNDQ2LDM1NCBMNDQ0LDM1NiBMNDQwLDM2OCBMNDQwLDM4NSBMNDQxLDM4NiBMNDQyLDM5MiBMNDQ5LDQwNCBMNDU5LDQxMyBMNDY4LDQxOCBMNDcyLDQxOCBMNDc0LDQyMCBMNDg5LDQyMSBMNDkwLDQyMCBMNDk4LDQxOSBMNTA4LDQxNSBMNTE0LDQxMSBMNTIyLDQwMyBMNTI5LDM5MSBMNTMwLDM4MSBMNTMxLDM4MCBMNTMxLDM3MCBMNTMwLDM2OSBMNTI5LDM2MiBMNTI2LDM1NyBMNTI1LDM1MyBMNTE0LDM0MSBMNTA4LDMzNyBMNDk5LDMzMyBMNDkxLDMzMiBMNDkwLDMzMVoiLz4KPHBhdGggZmlsbD0iIzQyZDA0NSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTQzLDM3OCBMMTQzLDM4NiBMMTQ2LDM5MiBMMTUzLDM5OCBMMjI4LDM5OSBMMjI5LDM5OCBMMjMyLDM5OCBMMjM3LDM5NSBMMjQwLDM5MiBMMjQzLDM4NiBMMjQzLDM3NyBMMjQyLDM3NCBMMjM3LDM2OCBMMjMxLDM2NSBMMTU3LDM2NSBMMTQ5LDM2OSBMMTQ2LDM3MlogTTIxNywzMzAgTDIyMCwzMzYgTDIyMywzMzkgTDIyNywzNDEgTDMyNywzNDEgTDMzNiwzMzUgTDM0MCwzMzAgTDM0MywzMjMgTDM0NCwzMTUgTDM0MiwzMTIgTDMzNywzMDggTDIyOSwzMDggTDIyNCwzMTAgTDIyMCwzMTQgTDIxNywzMjBaIi8+CjxwYXRoIGZpbGw9IiNmZGZhNGEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTUyOSw0NDUgTDUyNCw0NTAgTDUyMCw0NTYgTDUyMCw0NjggTDUyNCw0NzYgTDU0MCw0OTIgTDU0MCw0OTMgTDYxMCw1NjIgTDYxOCw1NjUgTDYyNSw1NjUgTDYzMyw1NjIgTDY0MSw1NTQgTDY0Myw1NDggTDY0Myw1MzkgTDY0MCw1MzEgTDU4Nyw0NzggTDU4Nyw0NzcgTDU1Myw0NDQgTDU0OCw0NDIgTDUzNyw0NDJaIi8+Cjwvc3ZnPgo=" alt="CupX logo"><span>CupX</span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" type="button" onclick="document.querySelector('.nav').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.nav').classList.contains('open'))">☰</button><nav class="nav" aria-label="Main navigation"><a href="/#products">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://tools.cupx.in">Tools</a><a class="nav-cta" href="https://auth.cupx.in">Sign in ↗</a></nav></header><main><section class="wrap legal-page"><div class="legal-hero"><div class="legal-kicker">CupX · Legal</div><h1>Privacy Policy</h1><p>A clear explanation of what information CupX may collect, why we use it, and the choices available to you.</p><div class="legal-meta">Last updated: 21 December 2026</div></div><div class="legal-layout"><aside class="legal-toc"><strong>ON THIS PAGE</strong><nav aria-label="Page contents"><a href="#privacy-1">Who we are</a><a href="#privacy-2">Information we may collect</a><a href="#privacy-3">Contact forms and email</a><a href="#privacy-4">How we use information</a><a href="#privacy-5">Cookies and similar technologies</a><a href="#privacy-6">Sharing and service providers</a><a href="#privacy-7">Retention and security</a><a href="#privacy-8">Your choices and rights</a><a href="#privacy-9">Children’s privacy</a><a href="#privacy-10">Third-party websites and products</a><a href="#privacy-11">International processing</a><a href="#privacy-12">Changes to this policy</a><a href="#privacy-13">Contact</a></nav></aside><article class="legal-content"><section id="privacy-1"><h2>1. Who we are</h2><p>CupX (“CupX”, “we”, “us”, or “our”) is an independent, student-led, online-first software initiative operated as CupX Corporation. This Privacy Policy explains how information may be collected and used when you visit cupx.in, use CupX websites and products, or contact us.</p></section><section id="privacy-2"><h2>2. Information we may collect</h2><p>The information we receive depends on how you interact with CupX. It may include: (a) information you provide, such as your name, email address, and message when you contact us; (b) basic technical information automatically provided by your browser or hosting infrastructure, such as IP address, browser type, device information, requested pages, timestamps, and error or diagnostic data; and (c) information handled by a product when you choose to use its features. We do not need you to provide personal information simply to read the public pages of this website.</p></section><section id="privacy-3"><h2>3. Contact forms and email</h2><p>If you submit the contact form, the details you enter are transmitted through Formspree, our form-processing provider, so the CupX team can receive and respond to your message. You can also contact us directly at info@cupx.in, support@cupx.in, or business@cupx.in. Please avoid sending passwords, payment-card details, government identifiers, or other highly sensitive information through ordinary email or the contact form.</p></section><section id="privacy-4"><h2>4. How we use information</h2><p>We may use information to respond to messages and support requests, operate and maintain our websites, protect services against spam, abuse, and security incidents, troubleshoot technical problems, improve products, and meet applicable legal obligations. We do not sell your personal information.</p></section><section id="privacy-5"><h2>5. Cookies and similar technologies</h2><p>CupX does not currently intend to use advertising cookies or cross-site advertising trackers on this website. Our hosting provider or embedded third-party services may use essential technical mechanisms for security, delivery, or service operation. If a CupX product introduces optional analytics, account, or preference cookies, the relevant product may provide additional information and controls.</p></section><section id="privacy-6"><h2>6. Sharing and service providers</h2><p>We may share limited information with providers that help us host, secure, operate, or process communications for CupX, including website infrastructure and Formspree for contact-form submissions. Those providers process information under their own terms and privacy practices. We may also disclose information where required by law, to protect rights and safety, or in connection with a legitimate business reorganisation. We do not share personal information with third parties for their own direct-marketing purposes.</p></section><section id="privacy-7"><h2>7. Retention and security</h2><p>We keep information only for as long as reasonably necessary for the purpose for which it was collected, including responding to requests, maintaining records, resolving disputes, and meeting legal requirements. Retention periods can vary by provider and type of information. We use reasonable technical and organisational measures to protect information, but no website, transmission, or storage system can be guaranteed completely secure.</p></section><section id="privacy-8"><h2>8. Your choices and rights</h2><p>Depending on where you live and the laws that apply, you may have rights to request access to, correction of, or deletion of personal information, or to object to or restrict certain processing. You can also choose not to submit information through our contact form. To make a privacy request, email info@cupx.in with enough detail for us to understand and verify the request. We may need to retain some information where the law permits or requires it.</p></section><section id="privacy-9"><h2>9. Children’s privacy</h2><p>CupX public websites are not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact info@cupx.in so we can review the matter and take appropriate steps.</p></section><section id="privacy-10"><h2>10. Third-party websites and products</h2><p>CupX websites may link to services, platforms, or products operated by other organisations. Their privacy practices are controlled by those organisations, not by this policy. Review their privacy notices before providing information. Individual CupX products may publish product-specific notices where their data practices differ from this general website policy.</p></section><section id="privacy-11"><h2>11. International processing</h2><p>CupX and its service providers may process or store information in countries other than the country where you live. Where applicable, we take reasonable steps to ensure that such processing is handled in accordance with relevant data-protection requirements.</p></section><section id="privacy-12"><h2>12. Changes to this policy</h2><p>We may update this Privacy Policy as CupX services, technology, or legal requirements change. The “Last updated” date at the top indicates when the current version was published. Material changes will be reflected on this page.</p></section><section id="privacy-13"><h2>13. Contact</h2><p>For questions or requests about this Privacy Policy or the handling of personal information, contact info@cupx.in. For support with a CupX product, you can also write to support@cupx.in.</p></section><section class="legal-faq" id="faq"><h2>Frequently asked questions</h2><p>Quick answers to common questions.</p><details><summary>What information does CupX collect?</summary><p>It depends on how you use our websites and products. We may receive details you submit, such as your name, email address and message, along with basic technical and diagnostic information.</p></details><details><summary>Does CupX sell personal information?</summary><p>No. CupX does not sell personal information or share it with third parties for their own direct-marketing purposes.</p></details><details><summary>Does the contact form use a third-party service?</summary><p>Yes. Contact form submissions are processed by Formspree so the CupX team can receive and respond to your message. Formspree may process information under its own privacy terms.</p></details><details><summary>Can I ask CupX to delete my information?</summary><p>You can email info@cupx.in with a request to access, correct or delete personal information. We may need to verify your request and retain limited information where required or permitted by law.</p></details><details><summary>Does CupX use cookies or advertising trackers?</summary><p>This website is not intended to use advertising cookies or cross-site advertising trackers. Essential technical mechanisms may be used by hosting or embedded service providers.</p></details><details><summary>Who should I contact about privacy?</summary><p>Email info@cupx.in. Please do not include passwords, payment-card details or other highly sensitive information in ordinary email.</p></details></section><div class="legal-end"><strong>Need clarification?</strong><br>Contact the CupX team at <a href="mailto:info@cupx.in">info@cupx.in</a>. We’ll do our best to help.</div></article></div></section></main><footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/"><span style="font-weight:800">CupX</span></a><p>Independent software, tools and ideas.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="/#products">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 CupX Corporation. All rights reserved.</span><a href="https://github.com/erfaisal" target="_blank" rel="noopener">@erfaisal</a></div></div></footer></body></html>

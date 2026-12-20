@@ -1,114 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f5"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>CupX Chat — Coming Soon</title><meta name="description" content="CupX Chat is coming soon. A new way to connect within the CupX ecosystem."><style>
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IPChat — Room-Based Messenger</title>
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <!-- JOIN SCREEN -->
-    <div id="join-screen" class="screen active">
-      <div class="join-card">
-        <div class="join-logo">
-          <span class="logo-bracket">[</span>
-          <span class="logo-text">IP</span><span class="logo-text accent">CHAT</span>
-          <span class="logo-bracket">]</span>
-        </div>
-        <p class="join-subtitle">Enter a shared IP address to join the same room</p>
-        <div class="form-group">
-          <label for="username-input">USERNAME</label>
-          <input id="username-input" type="text" placeholder="e.g. alice" maxlength="20" autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="ip-input">IP ADDRESS (ROOM CODE)</label>
-          <input id="ip-input" type="text" placeholder="e.g. 192.168.1.1" autocomplete="off" />
-          <span class="field-hint">Anyone who enters the same IP will share this room</span>
-        </div>
-        <button id="join-btn" class="join-btn">
-          <span>CONNECT</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </button>
-        <p id="join-error" class="error-msg"></p>
-        <p id="wake-status" class="wake-status"></p>
-      </div>
-      <div class="bg-grid"></div>
-    </div>
-
-    <!-- CHAT SCREEN -->
-    <div id="chat-screen" class="screen">
-      <aside class="sidebar">
-        <div class="sidebar-logo">
-          <span class="logo-bracket">[</span>IP<span class="accent">CHAT</span><span class="logo-bracket">]</span>
-        </div>
-
-        <div class="room-info-block">
-          <div class="room-label">ROOM</div>
-          <div id="room-display" class="room-ip">—</div>
-          <div class="users-online">
-            <span class="dot"></span>
-            <span id="user-count">1</span> online
-          </div>
-        </div>
-
-        <!-- Members list -->
-        <div class="members-block">
-          <div class="members-label">MEMBERS</div>
-          <div id="members-list" class="members-list"></div>
-        </div>
-
-        <button id="leave-btn" class="leave-btn">← Leave Room</button>
-      </aside>
-
-      <main class="chat-main">
-        <header class="chat-header">
-          <button id="menu-toggle" class="menu-toggle" aria-label="Toggle sidebar">☰</button>
-          <div class="header-room">
-            <span class="header-label">ROOM //</span>
-            <span id="header-ip">—</span>
-          </div>
-          <button id="clear-btn" class="clear-btn" title="Clear chat for everyone">🗑 Clear</button>
-          <div class="header-user" id="header-username">—</div>
-        </header>
-
-        <div id="messages" class="messages-area">
-          <div class="welcome-msg"><span>— Start of conversation —</span></div>
-        </div>
-
-        <div id="typing-indicator" class="typing-indicator"></div>
-
-        <!-- Reply preview bar -->
-        <div id="reply-preview" class="reply-preview">
-          <div class="reply-preview-inner">
-            <span class="reply-icon">↩</span>
-            <span id="reply-text" class="reply-preview-text"></span>
-          </div>
-          <button id="reply-cancel" class="reply-cancel-btn" aria-label="Cancel reply">✕</button>
-        </div>
-
-        <div class="input-bar">
-          <input type="file" id="image-input" accept="image/*" style="display:none" />
-          <button id="image-btn" class="image-btn" aria-label="Send image" title="Send image">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
-              <path d="M21 15l-5-5L5 21"/>
-            </svg>
-          </button>
-          <input id="message-input" type="text" placeholder="Type a message…" maxlength="500" autocomplete="off" />
-          <button id="send-btn" class="send-btn" aria-label="Send">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
-            </svg>
-          </button>
-        </div>
-      </main>
-    </div>
-
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="script.js"></script>
-  </body>
-            </html>
+:root{--ink:#11120f;--muted:#696b65;--paper:#f8f8f5;--white:#fff;--line:#e8e9e3;--green:#42d045;--blue:#76d0fa;--peach:#fbc494;--yellow:#fdfa4a;--width:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(var(--width),calc(100% - 48px));margin-inline:auto}
+.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(17,18,15,.07)}.brand{display:inline-flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.8px}.brand img{width:42px;height:42px;object-fit:contain}.nav{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:600}.nav a:not(.nav-cta){color:#555750}.nav a:not(.nav-cta):hover{color:var(--ink)}.nav-cta,.button-dark{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 19px;font-size:13px;font-weight:700;transition:transform .2s,background .2s}.nav-cta:hover,.button-dark:hover{transform:translateY(-2px);background:#30312c}.menu-toggle{display:none;border:0;background:transparent;padding:8px;cursor:pointer;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:32px 0 26px}.footer-main{display:flex;justify-content:space-between;align-items:start;gap:30px}.footer-brand p{margin:10px 0 0;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:23px;color:#5e6059;font-size:12px;font-weight:600}.footer-bottom{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#85877f;font-size:11px}.socials{display:flex;gap:17px}
+@media(max-width:620px){.wrap{width:min(var(--width),calc(100% - 34px))}.site-header{height:70px}.brand{font-size:19px}.brand img{width:37px;height:37px}.menu-toggle{display:block}.nav{display:none;position:absolute;z-index:10;top:70px;left:0;right:0;padding:20px 22px 24px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:19px}.nav.open{display:flex}.nav-cta{align-self:flex-start}.footer-main,.footer-bottom{flex-direction:column}.footer-links{gap:15px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.chat-page{min-height:calc(100svh - 230px);display:grid;place-items:center;padding:70px 0 86px;text-align:center}
+.chat-inner{width:min(720px,100%);margin:auto}
+.chat-mark{width:94px;height:94px;margin:0 auto 28px;border-radius:29px;display:grid;place-items:center;background:var(--blue);transform:rotate(-7deg);box-shadow:0 14px 35px rgba(17,18,15,.08)}
+.chat-mark svg{width:53px;height:53px;transform:rotate(7deg)}
+.chat-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#555750;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.chat-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(66,208,69,.13)}
+.chat-inner h1{max-width:760px;margin:24px auto 17px;font-size:clamp(48px,8vw,88px);line-height:.94;letter-spacing:-6px;font-weight:800}
+.chat-inner h1 span{position:relative;white-space:nowrap}
+.chat-inner h1 span:after{content:"";position:absolute;left:2px;right:2px;bottom:-5px;height:9px;border-radius:99px;background:var(--yellow);z-index:-1;transform:rotate(-2deg)}
+.chat-copy{max-width:540px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}
+.chat-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.chat-secondary{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:700;transition:transform .2s,border-color .2s}
+.chat-secondary:hover{transform:translateY(-2px);border-color:#c9cbc2}
+.chat-note{margin:42px auto 0;padding:15px 19px;max-width:390px;border-radius:16px;background:#efefea;color:#66685f;font-size:12px;line-height:1.6}
+.chat-note strong{color:var(--ink)}
+@media(max-width:620px){.chat-page{min-height:calc(100svh - 210px);padding:55px 0 65px}.chat-mark{width:80px;height:80px;border-radius:25px}.chat-inner h1{letter-spacing:-4px}.chat-copy{font-size:14px}.chat-note{margin-top:32px}}
+</style></head><body><header class="wrap site-header"><a class="brand" href="/" aria-label="CupX home"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+CjxwYXRoIGZpbGw9IiMwMTAxMDEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ3OSwzMTkgTDQ3OCwzMjAgTDQ3NCwzMjAgTDQ3MywzMjEgTDQ2NiwzMjIgTDQ2MSwzMjUgTDQ1OSwzMjUgTDQ0NiwzMzQgTDQzOCwzNDMgTDQzMCwzNTkgTDQyOSwzNjkgTDQyOCwzNzAgTDQyOCwzODMgTDQyOSwzODQgTDQzMCwzOTMgTDQzMywzOTkgTDQzMyw0MDEgTDQ0Miw0MTQgTDQ1MSw0MjIgTDQ2NCw0MjkgTDQ3MCw0MzEgTDQ3NCw0MzEgTDQ3NSw0MzIgTDQ5NSw0MzIgTDQ5Niw0MzEgTDUwMCw0MzEgTDUwMSw0MzAgTDUwNyw0MjkgTDUxOCw0MjMgTDUyMiw0MjAgTDUzMyw0MDggTDU0MCwzOTUgTDU0MiwzODkgTDU0MiwzODQgTDU0MywzODMgTDU0MywzNzkgTDU0MiwzNzggTDU0MiwzNjMgTDUzNCwzNDUgTDUyMSwzMzEgTDUxNSwzMjcgTDUwMSwzMjEgTDQ5MywzMjAgTDQ5MiwzMTlaIE00NzYsMzMwIEw0NzcsMzMxIEw0ODAsMzMwIEw0OTIsMzMwIEw0OTMsMzMxIEw0OTYsMzMxIEw1MDIsMzMzIEw1MTMsMzM5IEw1MjYsMzUzIEw1MjgsMzU5IEw1MzEsMzY0IEw1MzEsMzY4IEw1MzIsMzY5IEw1MzEsMzg4IEw1MjksMzk0IEw1MjQsNDAyIEw1MTAsNDE1IEw1MDIsNDE5IEw0OTIsNDIxIEw0OTEsNDIyIEw0NzksNDIyIEw0NzgsNDIxIEw0NzMsNDIxIEw0NzEsNDE5IEw0NjksNDIwIEw0NjcsNDE4IEw0NTksNDE0IEw0NDcsNDAzIEw0NDAsMzkwIEw0NDAsMzg3IEw0MzgsMzg1IEw0MzgsMzY4IEw0NDAsMzY2IEw0NDAsMzYzIEw0NDUsMzUyIEw0NDgsMzQ4IEw0NjAsMzM3IEw0NzAsMzMyIEw0NzQsMzMyWiBNMTMxLDM3NSBMMTMxLDM4OCBMMTM1LDM5OCBMMTM3LDQwMSBMMTQzLDQwNiBMMTUzLDQxMCBMMTYzLDQxMCBMMTY0LDQxMSBMMjA3LDQxMSBMMjA4LDQxMCBMMjI3LDQxMSBMMjI4LDQxMCBMMjM0LDQxMCBMMjQwLDQwNyBMMjQzLDQxMCBMMjQzLDQxNiBMMjQ2LDQyMyBMMjUxLDQyOCBMMjU3LDQzMSBMMzQ1LDQzMSBMMzQ4LDQzNCBMMzUyLDQ0NCBMMzYwLDQ1NiBMMzcwLDQ2OCBMMzg0LDQ4MiBMMzk4LDQ5MyBMNDA0LDQ5NiBMNDA5LDUwMCBMNDMzLDUxMSBMNDM5LDUxMyBMNDQyLDUxMyBMNDQzLDUxNCBMNDQ2LDUxNCBMNDQ3LDUxNSBMNDUwLDUxNSBMNDUxLDUxNiBMNDU0LDUxNiBMNDU1LDUxNyBMNDYwLDUxNyBMNDYxLDUxOCBMNDY2LDUxOCBMNDY3LDUxOSBMNDg2LDUyMCBMNDg3LDUxOSBMNDk5LDUxOSBMNTAwLDUxOCBMNTEyLDUxNyBMNTEzLDUxNiBMNTE2LDUxNiBMNTE3LDUxNSBMNTIwLDUxNSBMNTM1LDUwOSBMNTM4LDUwOSBMNTQwLDUxMCBMNTQyLDUxMyBMNTY5LDU0MCBMNTcwLDU0MCBMNTkxLDU2MiBMNTkyLDU2MiBMNjAxLDU3MSBMNjA4LDU3NSBMNjE2LDU3NiBMNjE3LDU3NyBMNjI2LDU3NyBMNjI3LDU3NiBMNjMxLDU3NiBMNjQxLDU3MiBMNjQ3LDU2NyBMNjU0LDU1NiBMNjU2LDU1MCBMNjU2LDUzNiBMNjU1LDUzNSBMNjU1LDUzMSBMNjUyLDUyNSBMNTk4LDQ3MCBMNjExLDQ1MyBMNjIyLDQzMiBMNjIyLDQzMCBMNjI1LDQyNSBMNjMwLDQxMCBMNjMyLDM5NyBMNjMzLDM5NiBMNjMzLDM4OCBMNjM0LDM4NyBMNjM0LDM2NSBMNjMzLDM2NCBMNjMzLDM1NCBMNjMyLDM1MyBMNjMxLDM0MiBMNjMwLDM0MSBMNjMwLDMzOCBMNjI5LDMzNyBMNjI5LDMzNCBMNjI4LDMzMyBMNjI4LDMzMCBMNjI1LDMyMSBMNjE2LDMwMiBMNjA3LDI4OCBMNjAwLDI3OSBMNTgzLDI2MiBMNTcwLDI1MiBMNTU5LDI0NiBMNTU3LDI0NCBMNTM3LDIzNSBMNTMxLDIzMyBMNTI4LDIzMyBMNTI0LDIzMSBMNTE2LDIzMCBMNTE1LDIyOSBMNTEwLDIyOSBMNTA5LDIyOCBMNTAxLDIyOCBMNTAwLDIyNyBMNDc0LDIyNyBMNDczLDIyOCBMNDY1LDIyOCBMNDY0LDIyOSBMNDU5LDIyOSBMNDU4LDIzMCBMNDQ5LDIzMSBMNDQ1LDIzMyBMNDQyLDIzMyBMNDMzLDIzNiBMNDExLDI0NiBMNDA5LDI0OCBMMzk4LDI1NCBMMzg0LDI2NSBMMzY0LDI4NiBMMzUyLDMwNCBMMzUxLDMwNCBMMzQ1LDI5OCBMMzM5LDI5NiBMMjc5LDI5NiBMMjc4LDI5NyBMMjY2LDI5NyBMMjY1LDI5NiBMMjI4LDI5NiBMMjI3LDI5NyBMMjI0LDI5NyBMMjE1LDMwMiBMMjA5LDMwOCBMMjA0LDMyMCBMMjA0LDMzMSBMMjA1LDMzMiBMMjA1LDMzNSBMMjA5LDM0MiBMMjE4LDM1MCBMMjE2LDM1MiBMMTc2LDM1MiBMMTc1LDM1MyBMMTU2LDM1MyBMMTU1LDM1NCBMMTQ5LDM1NSBMMTQyLDM1OSBMMTM1LDM2NlogTTUyNyw0NDUgTDUzMiw0NDIgTDUzNSw0NDIgTDUzNCw0NDEgTDUzNiw0MzkgTDUzOSw0NDEgTDU0NSw0NDEgTDU0Nyw0MzkgTDU1MCw0NDIgTDU1NSw0NDQgTDY0Miw1MzIgTDY0NCw1MzggTDY0NCw1NDkgTDY0Miw1NTUgTDYzNSw1NjIgTDYyNiw1NjYgTDYxNiw1NjYgTDYwOCw1NjIgTDUyMSw0NzQgTDUxOSw0NjkgTDUxOSw0NTYgTDUyNCw0NDhaIE0zNDgsMzcyIEwzNDgsNDE0IEwzNDUsNDE4IEwzNDAsNDIxIEwyNjIsNDIxIEwyNTUsNDE1IEwyNTUsMzczIEwyNTcsMzcxIEwzMDAsMzk5IEwzMDQsMzk4IEwzNDYsMzcwWiBNMTQyLDM3OCBMMTQ1LDM3MiBMMTQ5LDM2OCBMMTU3LDM2NCBMMjMxLDM2NCBMMjM3LDM2NyBMMjQzLDM3NCBMMjQ0LDM3NyBMMjQ0LDM4NiBMMjQxLDM5MiBMMjM3LDM5NiBMMjMyLDM5OSBMMjI5LDM5OSBMMjI4LDQwMCBMMTUzLDM5OSBMMTUxLDM5OCBMMTQzLDM4OSBMMTQyLDM4NlogTTI1NywzNTggTDI2MCwzNTUgTDM0MiwzNTUgTDM0NiwzNTkgTDM0NiwzNjEgTDMxNCwzODQgTDMxMiwzODQgTDMwNCwzOTAgTDMwMCwzOTEgTDI2MSwzNjUgTDI1NywzNjFaIE0yMTYsMzMwIEwyMTYsMzIwIEwyMTksMzE0IEwyMjQsMzA5IEwyMjksMzA3IEwzMzcsMzA3IEwzMzksMzA4IEwzNDUsMzE1IEwzNDQsMzIzIEwzNDEsMzMwIEwzMzEsMzQwIEwzMjcsMzQyIEwyMjcsMzQyIEwyMjMsMzQwIEwyMTksMzM2WiBNNDc5LDI5NiBMNDgwLDI5NyBMNTAwLDI5OCBMNTAxLDI5OSBMNTA0LDI5OSBMNTEzLDMwMiBMNTI1LDMwOCBMNTM1LDMxNSBMNTQ1LDMyNSBMNTU0LDMzOCBMNTYwLDM1MiBMNTYwLDM1NSBMNTYyLDM2MCBMNTYyLDM2NSBMNTYzLDM2NiBMNTYzLDM4MSBMNTYyLDM4MiBMNTYyLDM4NyBMNTYxLDM4OCBMNTYwLDM5NSBMNTU0LDQwOCBMNTU0LDQxMCBMNTQzLDQyNiBMNTQwLDQyOSBMNTM3LDQyOSBMNTM2LDQzMCBMNTMzLDQzMCBMNTI0LDQzMyBMNTEwLDQ0NSBMNTA0LDQ0NiBMNTAzLDQ0NyBMNDk4LDQ0NyBMNDk3LDQ0OCBMNDc3LDQ0OCBMNDc2LDQ0NyBMNDcxLDQ0NyBMNDcwLDQ0NiBMNDYyLDQ0NSBMNDU2LDQ0MiBMNDU0LDQ0MiBMNDM4LDQzMyBMNDI1LDQyMSBMNDE3LDQxMCBMNDEyLDM5OSBMNDEwLDM4OSBMNDA5LDM4OCBMNDA5LDM3OSBMNDA4LDM3OCBMNDA5LDM1NyBMNDEyLDM0OCBMNDE0LDM0NSBMNDE0LDM0MyBMNDIyLDMzMCBMNDM2LDMxNSBMNDQ5LDMwNiBMNDYwLDMwMSBMNDcwLDI5OSBMNDcxLDI5OCBMNDc3LDI5OFogTTQ3OSwyMzggTDUwNCwyMzkgTDUwNSwyNDAgTDUxNSwyNDEgTDUxNiwyNDIgTDUxOSwyNDIgTDUyMCwyNDMgTDUyMywyNDMgTDUyNywyNDUgTDUzMywyNDYgTDU1NSwyNTYgTDU1NywyNTggTDU2MCwyNTkgTDU2NCwyNjMgTDU3MCwyNjYgTDU3NywyNzMgTDU3OCwyNzMgTDU4OSwyODQgTDU5NiwyOTMgTDU5NywyOTYgTDYwNCwzMDUgTDYwNiwzMTEgTDYxMCwzMTcgTDYxMCwzMTkgTDYxNCwzMjYgTDYxOSwzNDEgTDYyMSwzNTcgTDYyMiwzNTggTDYyMiwzNzQgTDYyNCwzNzYgTDYyNCwzODYgTDYyMiwzODggTDYyMSwzODcgTDYyMCw0MDIgTDYxNyw0MDkgTDYxNyw0MTMgTDYxMyw0MjUgTDYxMSw0MjcgTDYwOSw0MzMgTDU5Niw0NTQgTDU4OSw0NjEgTDU4OCw0NjEgTDU2MSw0MzUgTDU1Niw0MzMgTDU1NCw0MzEgTDU1NSw0MjcgTDU2Miw0MTggTDU3MCw0MDAgTDU3MSwzOTEgTDU3MywzODYgTDU3MywzNjMgTDU3MiwzNjIgTDU3MCwzNDkgTDU2NywzNDMgTDU2NywzNDEgTDU2MiwzMzIgTDU2MiwzMzAgTDU1OSwzMjcgTDU1OCwzMjMgTDU1NSwzMjEgTDU1MywzMTcgTDU0MSwzMDYgTDUyNSwyOTYgTDUwOSwyOTAgTDUwNSwyOTAgTDQ5OSwyODggTDQ3NCwyODggTDQ3MywyODkgTDQ2OCwyODkgTDQ2NywyOTAgTDQ2NSwyODkgTDQ1NiwyOTIgTDQ1MSwyOTUgTDQ0MSwyOTggTDQzNywzMDIgTDQzMCwzMDYgTDQxOSwzMTYgTDQxMCwzMjggTDQwMiwzNDQgTDQwMiwzNDcgTDM5OSwzNTQgTDM5OSwzNTcgTDM5OCwzNTggTDM5OCwzNjYgTDM5NywzNjcgTDM5NywzODMgTDM5OCwzODQgTDM5OCwzODggTDQwMCwzOTEgTDM5OSwzOTIgTDM5OSwzOTYgTDQwMSwzOTggTDQwMSw0MDEgTDQwMyw0MDQgTDQwNCw0MDkgTDQxNSw0MjYgTDQzMiw0NDIgTDQzNSw0NDMgTDQ0Miw0NDggTDQ2Miw0NTYgTDQ3Myw0NTcgTDQ3Nyw0NTkgTDQ5Myw0NTkgTDQ5NCw0NTggTDUwMCw0NTggTDUwNCw0NTYgTDUwNiw0NTYgTDUwOCw0NTggTDUwOCw0NjkgTDUxMyw0ODIgTDUyOCw0OTcgTDUyOCw0OTkgTDUyNCw1MDIgTDUxNSw1MDUgTDUxMSw1MDUgTDUwMiw1MDggTDUwMCw1MDcgTDQ5OCw1MDggTDQ5Myw1MDggTDQ5Miw1MDkgTDQ5MCw1MDggTDQ2NSw1MDggTDQ2NCw1MDcgTDQ1OSw1MDcgTDQ1OCw1MDYgTDQ1MCw1MDUgTDQzNSw1MDAgTDQzMiw0OTggTDQyNyw0OTcgTDQyNSw0OTUgTDQxOCw0OTIgTDQxNSw0ODkgTDQxMSw0ODggTDQwOSw0ODYgTDQwNiw0ODUgTDM5OCw0NzcgTDM5MSw0NzMgTDM3OSw0NjEgTDM2NCw0NDEgTDM1Niw0MjUgTDM1Niw0MjMgTDM2MCw0MTYgTDM2MCw0MTIgTDM2MSw0MTEgTDM2MSw0MDggTDM2MCw0MDcgTDM2MCw0MDEgTDM2MSw0MDAgTDM2MSwzOTYgTDM2MCwzOTUgTDM2MCwzNTYgTDM1OCwzNTIgTDM0OSwzNDUgTDM1MSwzNDEgTDM1MSwzMzggTDM1NiwzMjMgTDM2NiwzMDQgTDM4MSwyODQgTDQwMiwyNjUgTDQwOCwyNjEgTDQxNSwyNTggTDQyMCwyNTQgTDQyOSwyNTAgTDQzMSwyNTAgTDQ0MywyNDQgTDQ1NiwyNDIgTDQ1NywyNDEgTDQ2MSwyNDEgTDQ2MiwyNDAgTDQ3OCwyMzlaIi8+CjxwYXRoIGZpbGw9IiM3NmQwZmEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ3OSwyMzkgTDQ3OCwyNDAgTDQ2MywyNDEgTDQ2MiwyNDIgTDQ1OCwyNDIgTDQ1NywyNDMgTDQ1MywyNDMgTDQ1MiwyNDQgTDQ0OCwyNDQgTDQ0NywyNDUgTDQ0MSwyNDYgTDQzNCwyNTAgTDQzMiwyNTAgTDQxOSwyNTYgTDQxNiwyNTkgTDQwOCwyNjIgTDQwMSwyNjcgTDM5NCwyNzQgTDM4NSwyODEgTDM2OCwzMDMgTDM2MywzMTMgTDM2MSwzMTUgTDM2MCwzMTkgTDM1OCwzMjEgTDM1MCwzNDUgTDM1NSwzNDggTDM2MSwzNTUgTDM2MSwzNzEgTDM2MiwzNzIgTDM2Miw0MTMgTDM2MSw0MTQgTDM2MSw0MTcgTDM1Nyw0MjMgTDM1Nyw0MjUgTDM2NCw0MzkgTDM3MSw0NDggTDM3NSw0NTUgTDM4Miw0NjIgTDM4Miw0NjMgTDM5NSw0NzUgTDM5Nyw0NzUgTDQwMSw0NzggTDQwNSw0ODMgTDQxNSw0ODggTDQyMCw0OTIgTDQyNiw0OTQgTDQyOCw0OTYgTDQzMyw0OTcgTDQzNiw0OTkgTDQ0OCw1MDMgTDQ1MSw1MDMgTDQ1Niw1MDUgTDQ2MCw1MDUgTDQ2MSw1MDYgTDQ2Nyw1MDYgTDQ2OCw1MDcgTDQ5NSw1MDcgTDQ5Niw1MDYgTDUwNSw1MDYgTDUxMCw1MDQgTDUxNCw1MDQgTDUyNyw0OTkgTDUyNyw0OTcgTDUxMiw0ODIgTDUwOCw0NzQgTDUwOCw0NzAgTDUwOSw0NjggTDUwNiw0NjQgTDUwNyw0NjIgTDUwNyw0NTcgTDUwMSw0NTkgTDQ5Niw0NTkgTDQ5NSw0NjAgTDQ3NCw0NjAgTDQ3MSw0NTggTDQ2MSw0NTcgTDQ1Miw0NTQgTDQzMyw0NDQgTDQyMyw0MzYgTDQxMCw0MjEgTDQwMiw0MDcgTDQwMCwzOTkgTDM5OCwzOTcgTDM5NywzOTQgTDM5OCwzOTMgTDM5OCwzOTAgTDM5NiwzODUgTDM5NiwzNzcgTDM5NSwzNzYgTDM5NiwzNzUgTDM5NywzNTcgTDQwMSwzNDYgTDQwMSwzNDMgTDQwOCwzMjkgTDQxNiwzMTggTDQzMSwzMDQgTDQzNywzMDEgTDQ0MSwyOTcgTDQ2NCwyODggTDQ3MSwyODggTDQ3MiwyODcgTDQ3NywyODcgTDQ3OCwyODYgTDUwMSwyODcgTDUwNiwyODkgTDUxMCwyODkgTDUxOSwyOTMgTDUyMSwyOTMgTDUzMSwyOTggTDUzNywzMDMgTDU0MCwzMDQgTDU0NiwzMTAgTDU0NywzMTAgTDU1NSwzMTggTDU1NywzMjIgTDU2MCwzMjQgTDU2MCwzMjYgTDU2MywzMzAgTDU2NCwzMzQgTDU3MCwzNDUgTDU3MSwzNTEgTDU3MiwzNTIgTDU3MiwzNTYgTDU3NCwzNjEgTDU3NSwzODEgTDU3NCwzODIgTDU3NCwzODcgTDU3MiwzOTIgTDU3MSw0MDEgTDU2OCw0MDcgTDU2OCw0MDkgTDU2Niw0MTEgTDU2NSw0MTUgTDU2MCw0MjMgTDU1Nyw0MjYgTDU1NSw0MzEgTDU2NSw0MzcgTDU4OCw0NjAgTDU4OSw0NjAgTDU5Niw0NTIgTDU5OCw0NDcgTDYwNSw0MzggTDYxMiw0MjQgTDYxNiw0MTIgTDYxNiw0MDggTDYxOSw0MDEgTDYyMCwzODQgTDYyMSwzODMgTDYyMSwzNjEgTDYyMCwzNjAgTDYyMCwzNTMgTDYxOSwzNTIgTDYxOCwzNDIgTDYxNiwzMzkgTDYxNSwzMzIgTDYwOSwzMTkgTDYwOSwzMTcgTDYwNSwzMTIgTDYwNSwzMTAgTDU5OSwyOTkgTDU5NSwyOTUgTDU5NCwyOTIgTDU4NywyODMgTDU3OSwyNzUgTDU1OCwyNTkgTDUzMiwyNDcgTDUyNiwyNDUgTDUyMywyNDUgTDUyMiwyNDQgTDUxOSwyNDQgTDUxOCwyNDMgTDUxNSwyNDMgTDUxNCwyNDIgTDUwOSwyNDIgTDUwOCwyNDEgTDQ5MywyNDAgTDQ5MiwyMzlaIi8+CjxwYXRoIGZpbGw9IiNmYmM0OTQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTM0NywzNzEgTDMzOCwzNzYgTDMwMyw0MDAgTDI5OSw0MDAgTDI1OSwzNzMgTDI1NiwzNzIgTDI1Niw0MTQgTDI1Nyw0MTYgTDI2MSw0MTkgTDMxMyw0MTkgTDMxNCw0MjAgTDM0MCw0MjAgTDM0Myw0MTggTDM0Nyw0MTNaIE0yNTgsMzU4IEwyNTgsMzYxIEwyNjAsMzYzIEwyNzQsMzcyIEwyODAsMzc3IEwyODIsMzc3IEwyODUsMzgwIEwzMDAsMzkwIEwzMDIsMzkwIEwzMTMsMzgyIEwzMTcsMzgxIEwzMjEsMzc3IEwzNDEsMzY0IEwzNDUsMzYwIEwzNDUsMzU5IEwzNDEsMzU2IEwyNjAsMzU2WiBNNDgxLDMzMSBMNDgwLDMzMiBMNDc2LDMzMiBMNDczLDMzNCBMNDcxLDMzMyBMNDU5LDMzOSBMNDU1LDM0MiBMNDQ3LDM1MSBMNDQ2LDM1MSBMNDQ2LDM1NCBMNDQ0LDM1NiBMNDQwLDM2OCBMNDQwLDM4NSBMNDQxLDM4NiBMNDQyLDM5MiBMNDQ5LDQwNCBMNDU5LDQxMyBMNDY4LDQxOCBMNDcyLDQxOCBMNDc0LDQyMCBMNDg5LDQyMSBMNDkwLDQyMCBMNDk4LDQxOSBMNTA4LDQxNSBMNTE0LDQxMSBMNTIyLDQwMyBMNTI5LDM5MSBMNTMwLDM4MSBMNTMxLDM4MCBMNTMxLDM3MCBMNTMwLDM2OSBMNTI5LDM2MiBMNTI2LDM1NyBMNTI1LDM1MyBMNTE0LDM0MSBMNTA4LDMzNyBMNDk5LDMzMyBMNDkxLDMzMiBMNDkwLDMzMVoiLz4KPHBhdGggZmlsbD0iIzQyZDA0NSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTQzLDM3OCBMMTQzLDM4NiBMMTQ2LDM5MiBMMTUzLDM5OCBMMjI4LDM5OSBMMjI5LDM5OCBMMjMyLDM5OCBMMjM3LDM5NSBMMjQwLDM5MiBMMjQzLDM4NiBMMjQzLDM3NyBMMjQyLDM3NCBMMjM3LDM2OCBMMjMxLDM2NSBMMTU3LDM2NSBMMTQ5LDM2OSBMMTQ2LDM3MlogTTIxNywzMzAgTDIyMCwzMzYgTDIyMywzMzkgTDIyNywzNDEgTDMyNywzNDEgTDMzNiwzMzUgTDM0MCwzMzAgTDM0MywzMjMgTDM0NCwzMTUgTDM0MiwzMTIgTDMzNywzMDggTDIyOSwzMDggTDIyNCwzMTAgTDIyMCwzMTQgTDIxNywzMjBaIi8+CjxwYXRoIGZpbGw9IiNmZGZhNGEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTUyOSw0NDUgTDUyNCw0NTAgTDUyMCw0NTYgTDUyMCw0NjggTDUyNCw0NzYgTDU0MCw0OTIgTDU0MCw0OTMgTDYxMCw1NjIgTDYxOCw1NjUgTDYyNSw1NjUgTDYzMyw1NjIgTDY0MSw1NTQgTDY0Myw1NDggTDY0Myw1MzkgTDY0MCw1MzEgTDU4Nyw0NzggTDU4Nyw0NzcgTDU1Myw0NDQgTDU0OCw0NDIgTDUzNyw0NDJaIi8+Cjwvc3ZnPgo=" alt="CupX logo"><span>CupX</span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" type="button" onclick="document.querySelector('.nav').classList.toggle('open');this.setAttribute('aria-expanded',document.querySelector('.nav').classList.contains('open'))">☰</button><nav class="nav" aria-label="Main navigation"><a href="/#products">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://tools.cupx.in">Tools</a><a class="nav-cta" href="https://auth.cupx.in">Sign in ↗</a></nav></header><main><section class="wrap chat-page"><div class="chat-inner"><div class="chat-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.5C12 14.46 14.46 12 17.5 12h29C49.54 12 52 14.46 52 17.5v20C52 40.54 49.54 43 46.5 43H30L18 52V43.5c-3.4-.25-6-3.1-6-6.5v-19.5Z" fill="#010101"/><path d="M20 25h24M20 32h16" stroke="#76D0FA" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="44" r="10" fill="#42D045" stroke="#010101" stroke-width="3"/><path d="m40 44 2.7 2.7L48.5 41" stroke="#010101" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chat-eyebrow">A new CupX experience</div><h1>Good conversations are <span>coming.</span></h1><p class="chat-copy">CupX Chat is in the works. We’re building a place to connect and communicate, with the same thoughtful, straightforward approach you expect from CupX.</p><div class="chat-actions"><a class="button-dark" href="/">Back to CupX home ↗</a><a class="chat-secondary" href="/contact/">Contact us</a></div><div class="chat-note"><strong>Coming soon.</strong> We’re still putting the pieces together. No launch date to invent just yet.</div></div></section></main><footer><div class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/"><span style="font-weight:800">CupX</span></a><p>Independent software, tools and ideas.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="/#products">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 CupX Corporation. All rights reserved.</span><a href="https://github.com/erfaisal" target="_blank" rel="noopener">@erfaisal</a></div></div></footer></body></html>
